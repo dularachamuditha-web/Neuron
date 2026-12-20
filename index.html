@@ -2863,7 +2863,7 @@ b.onclick=()=>{const next=now()=="dark"?"light":"dark";
 const apply=()=>{paint(next);try{localStorage.setItem("th",next)}catch(_){}};
 
 b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");
-if(document.startViewTransition){const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+if(document.startViewTransition&&matchMedia("(hover:hover) and (pointer:fine)").matches){const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
 R.classList.add("vt");
 const vt=document.startViewTransition(apply);
 vt.ready.then(()=>R.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:750,easing:"cubic-bezier(.4,0,.2,1)",pseudoElement:"::view-transition-new(root)"})).catch(()=>{});
@@ -2943,11 +2943,6 @@ prims.sort((a,b)=>b.d-a.d);prims.forEach(o=>o.f())}
 function loop(){if(!still)requestAnimationFrame(loop);const now=performance.now(),dt=still?0:Math.min((now-last)/1000,.033);last=now;if(!vis)return;TT+=dt;frame(dt,TT)}
 size();loop();
 }catch(e){cv.style.display="none"}
-
-(function(){var b=document.getElementById("tg");if(!b)return;
-b.onclick=function(){var R=document.documentElement,cur=R.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),next=cur=="dark"?"light":"dark";R.dataset.theme=next;b.setAttribute("aria-pressed",String(next=="dark"));try{localStorage.setItem("th",next)}catch(e){}};
-})();
-
 </script>
 </body>
 </html>
