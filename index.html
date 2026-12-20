@@ -1,0 +1,2948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neuron — Learn Claude, free</title>
+<meta name="claude:search" content="Neuron is a free learning website about Claude. It teaches prompting and making skills, and has free libraries of ready-made Claude Code prompts and skills to download. Warm cream and terracotta design with an interactive 3D hero of floating Claude Code style terminal icons and a pixel mascot that react to the cursor, similar to a tutorial or course site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem("th");if(t!="dark"&&t!="light")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--bg:#faf9f5;--panel:#f0eee6;--card:#fff;--text:#141413;--muted:#5e5d59;--border:#e0ddd0;--accent:#b4532f;--spark:#d97757;--btn:#b4532f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1e1d;--panel:#2b2a27;--card:#262522;--text:#f5f4ed;--muted:#b8b5a9;--border:#3d3b36;--accent:#e58b6b;--spark:#d97757;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1f1e1d;--panel:#2b2a27;--card:#262522;--text:#f5f4ed;--muted:#b8b5a9;--border:#3d3b36;--accent:#e58b6b;--spark:#d97757;color-scheme:dark}
+:root[data-theme="light"]{--bg:#faf9f5;--panel:#f0eee6;--card:#fff;--text:#141413;--muted:#5e5d59;--border:#e0ddd0;--accent:#b4532f;--spark:#d97757;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .3s,color .3s}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:500;line-height:1.15;letter-spacing:-.02em;margin:0}h1,h2,h3{color:var(--accent)}
+a{color:inherit;text-decoration:none}.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+/* ===== orange fade background ===== */
+body::before{content:"";position:fixed;inset:-6%;z-index:-1;pointer-events:none;background:radial-gradient(55% 45% at 10% 12%,color-mix(in srgb,var(--spark) 24%,transparent),transparent 72%),radial-gradient(50% 42% at 94% 46%,color-mix(in srgb,var(--spark) 18%,transparent),transparent 72%),radial-gradient(65% 48% at 28% 104%,color-mix(in srgb,var(--spark) 24%,transparent),transparent 72%);animation:bgGlow 16s ease-in-out infinite alternate;will-change:transform}
+@keyframes bgGlow{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-2.5%,2%,0) scale(1.1)}}
+/* ===== floating liquid-glass bubble nav ===== */
+nav{--nw:720px;--hi:rgba(255,255,255,.75);--lo:rgba(255,255,255,.2);--sh:rgba(90,45,20,.28);--spec:.55;position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;margin:0 auto;width:min(var(--nw),calc(100% - 24px));z-index:50;border-radius:999px;isolation:isolate;background:color-mix(in srgb,var(--card) 36%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.8) brightness(1.04);backdrop-filter:blur(14px) saturate(1.8) brightness(1.04);border:1px solid color-mix(in srgb,var(--hi) 80%,transparent);box-shadow:inset 0 1.5px 0 var(--hi),inset 0 -1.5px 0 var(--lo),inset 0 0 24px rgba(255,255,255,.12),0 16px 38px -14px var(--sh),0 2px 6px rgba(0,0,0,.06);transition:width .55s cubic-bezier(.34,1.4,.5,1),top .4s ease,background-color .5s,box-shadow .5s,border-color .5s;animation:navIn .95s cubic-bezier(.2,1.25,.3,1) both}
+nav.lg{-webkit-backdrop-filter:url(#lg-refract) blur(10px) saturate(1.8) brightness(1.04);backdrop-filter:url(#lg-refract) blur(10px) saturate(1.8) brightness(1.04)}
+nav::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(140px 70px at var(--mx,28%) var(--my,0%),rgba(255,255,255,var(--spec)),transparent 72%),linear-gradient(180deg,rgba(255,255,255,.3),transparent 48%,rgba(255,255,255,.08))}
+nav.sm{--nw:580px;top:calc(8px + env(safe-area-inset-top,0px))}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;max-width:none;margin:0;padding:0 9px 0 22px;transition:height .45s cubic-bezier(.34,1.4,.5,1)}
+nav.sm .wrap{height:52px}
+:root[data-theme="dark"] nav{--hi:rgba(255,255,255,.2);--lo:rgba(255,255,255,.05);--sh:rgba(0,0,0,.65);--spec:.16}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav{--hi:rgba(255,255,255,.2);--lo:rgba(255,255,255,.05);--sh:rgba(0,0,0,.65);--spec:.16}}
+@keyframes navIn{0%{opacity:0;transform:translateY(-30px) scale(.82)}55%{opacity:1;transform:translateY(5px) scale(1.025)}78%{transform:translateY(-1px) scale(.995)}100%{opacity:1;transform:none}}
+
+.logo{font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:600}.logo b{color:var(--spark)}
+.links{display:flex;gap:2px;align-items:center;color:var(--muted);font-size:15px}
+.links a.h{padding:8px 15px;border-radius:999px;transition:background-color .3s,color .3s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.links a.h:hover{color:var(--text);background:color-mix(in srgb,var(--text) 8%,transparent);transform:scale(1.07)}
+.links a.h:active{transform:scale(.94)}
+.links a.h.on{color:var(--text);background:color-mix(in srgb,var(--spark) 24%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+/* ===== theme toggle: sun <-> moon morph ===== */
+.tg{position:relative;width:40px;height:40px;flex:none;margin-left:8px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid color-mix(in srgb,var(--text) 14%,transparent);background:color-mix(in srgb,var(--card) 55%,transparent);color:var(--text);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.5);transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .4s,border-color .4s}
+.tg:hover{transform:scale(1.1);border-color:var(--accent)}.tg:active{transform:scale(.9)}
+.tg:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tg svg{width:22px;height:22px;overflow:visible;transition:transform .7s cubic-bezier(.5,1.5,.4,1)}
+.tg .core{transform-origin:12px 12px;transform:scale(.56);transition:transform .6s cubic-bezier(.5,1.4,.4,1)}
+.tg .cut{transform:translate(16px,-16px);transition:transform .6s cubic-bezier(.5,1.2,.4,1)}
+.tg .rays{transform-origin:12px 12px;transition:transform .6s cubic-bezier(.5,1.4,.4,1),opacity .35s}
+:root[data-theme="dark"] .tg svg{transform:rotate(-35deg)}
+:root[data-theme="dark"] .tg .core{transform:scale(1)}
+:root[data-theme="dark"] .tg .cut{transform:translate(4px,-4px)}
+:root[data-theme="dark"] .tg .rays{transform:rotate(90deg) scale(.2);opacity:0}
+.tg.pop{animation:tgpop .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes tgpop{0%{transform:scale(1)}30%{transform:scale(.78)}65%{transform:scale(1.16)}100%{transform:scale(1)}}
+.tt .tg,.tt .tg *,.vt .tg,.vt .tg *{transition-property:transform,opacity,background-color,border-color!important;transition-duration:.6s!important}
+.card.in{opacity:1}
+.btn{display:inline-block;background:var(--btn);color:#fff;padding:11px 22px;border-radius:12px;font-weight:600;border:0;cursor:pointer;font:600 15px Inter,sans-serif;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px -8px var(--spark)}.btn:active{transform:scale(.97)}
+.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}.ghost:hover{box-shadow:none;border-color:var(--accent)}
+
+
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.tt,.tt *,.tt *::before,.tt *::after{transition:background-color .55s ease,color .55s ease,border-color .55s ease,box-shadow .55s ease!important}
+.vt *{transition:none!important}
+.hero{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(55% 60% at 72% 35%,color-mix(in srgb,var(--spark) 22%,transparent),transparent)}
+.hero{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.hero .wrap{width:100%;padding-top:110px;padding-bottom:60px}
+.pill{display:inline-block;border:1px solid var(--border);background:var(--card);color:var(--accent);padding:5px 14px;border-radius:999px;font-size:13px;font-weight:500;margin-bottom:22px}
+h1{font-size:clamp(38px,5.2vw,66px);max-width:560px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:19px;max-width:460px;margin:22px 0 30px}.row{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:80px 0;--tint:color-mix(in srgb,var(--spark) 16%,transparent)}
+section:nth-of-type(odd){background:linear-gradient(180deg,transparent 0%,var(--tint) 100%)}
+section:nth-of-type(even){background:linear-gradient(180deg,var(--tint) 0%,transparent 100%)}
+section .wrap{text-align:center}h2{font-size:clamp(28px,4vw,42px);margin-bottom:10px}.lead{color:var(--muted);margin:0 auto 30px;max-width:560px}
+.grid{display:grid;grid-template-columns:1fr 1fr;max-width:860px;margin:0 auto}
+.card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:26px 20px 22px;color:inherit;text-decoration:none;opacity:0;transition:opacity .4s ease,background-color .35s ease,box-shadow .3s ease,text-shadow .3s ease,border-radius .3s ease,transform .3s ease;border:0;background:transparent;border-radius:34px}.card:hover,.card:active,.card:focus-visible{opacity:1;background:var(--card);border-radius:40px;box-shadow:0 0 30px color-mix(in srgb,var(--accent) 50%,transparent);text-shadow:0 0 12px color-mix(in srgb,var(--accent) 65%,transparent);transform:translateY(-4px)}
+
+a.card{cursor:pointer}a.card:focus-visible{outline:2px solid var(--accent);outline-offset:6px}.card h3{font-size:26px}.card p{margin:0;color:var(--muted);font-size:16px;flex:1;max-width:34ch}
+.go{font-size:15px;font-weight:600;color:var(--accent);margin-top:6px;transition:letter-spacing .25s}a.card:hover .go{letter-spacing:.03em}.go.soon{color:var(--muted);font-weight:400;font-style:italic}
+
+.lesson{max-width:720px;margin:0 auto}.lesson h3{font-size:clamp(22px,2.6vw,28px);margin:44px 0 12px}.lesson h3:first-of-type{margin-top:0}
+.lesson p{margin:0 auto 14px;color:var(--muted);font-size:17px;max-width:68ch}.lesson p b{color:var(--text);font-weight:600}
+.lesson ol{list-style:none;counter-reset:ls;margin:22px 0 6px;padding:0}
+.lesson li{counter-increment:ls;text-align:center;padding:0;color:var(--muted);font-size:16px}
+.lesson li::before{content:counter(ls,upper-roman);display:block;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-size:26px;line-height:1.1;color:var(--accent);margin-bottom:6px}
+.lesson li b{display:block;color:var(--text);font-weight:600;margin-bottom:2px}
+code{font:14.5px ui-monospace,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:1px 7px;color:var(--text)}
+.lesson .eg{display:block;text-align:center;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin:0 0 14px;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--text)}
+.callout{margin-top:6px}.callout p{margin:0}.callout b{display:block;margin-bottom:4px;font-family:"Source Serif 4",Georgia,serif;font-size:21px;font-weight:500;color:var(--accent)}
+/* ===== skill library: swipe carousel ===== */
+.fsgrid{display:flex;gap:18px;align-items:flex-start;max-width:1100px;margin:0 auto;position:relative;overflow-x:auto;overscroll-behavior-x:contain;padding:10px max(16px,calc(50% - min(215px,46vw))) 34px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;perspective:1100px;cursor:grab}
+.fsgrid::-webkit-scrollbar{display:none}
+.fsgrid.drag{scroll-snap-type:none;cursor:grabbing;-webkit-user-select:none;user-select:none}
+.fsgrid:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:26px}
+.fs{padding:36px 24px;flex:0 0 auto;width:min(430px,92vw);scroll-snap-align:center;will-change:transform,opacity}
+@keyframes fsIn{from{opacity:0;translate:80px 0}to{opacity:1;translate:0 0}}
+@keyframes peek{0%,100%{translate:0 0}38%{translate:-56px 0}68%{translate:14px 0}}
+.fsgrid.go .fs{animation:fsIn .85s cubic-bezier(.2,.9,.3,1) backwards;animation-delay:calc(var(--i,0)*90ms)}
+.fsgrid.peek .fs{animation:peek 1.3s cubic-bezier(.45,0,.2,1)}
+.swipe{display:inline-flex;align-items:center;gap:12px;margin:0 0 4px;font-size:14px;color:var(--muted);transition:opacity .6s}
+.swipe b{display:inline-block;font-size:20px;font-weight:500;color:var(--accent)}
+.swipe .l{animation:nl 1.4s ease-in-out infinite}.swipe .r{animation:nr 1.4s ease-in-out infinite}
+@keyframes nl{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+@keyframes nr{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+.swipe.off{opacity:0}
+.fsctl{display:flex;align-items:center;justify-content:center;gap:16px;max-width:540px;margin:0 auto}
+.nv{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid color-mix(in srgb,var(--text) 14%,transparent);background:color-mix(in srgb,var(--card) 55%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--text);font-size:22px;line-height:1;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background-color .3s,opacity .3s}
+.nv:hover{transform:scale(1.1);background:color-mix(in srgb,var(--spark) 22%,transparent)}.nv:active{transform:scale(.9)}.nv:disabled{opacity:.35;cursor:default;transform:none}
+.fsbar{flex:1;height:4px;border-radius:99px;background:color-mix(in srgb,var(--text) 12%,transparent);overflow:hidden;position:relative}
+.fsbar i{position:absolute;left:0;top:0;height:100%;border-radius:99px;background:var(--spark);transition:transform .35s cubic-bezier(.34,1.3,.5,1)}
+.fscount{flex:none;min-width:62px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.note{color:var(--muted);font-size:14px;margin:0 auto 22px;max-width:580px}
+.fs h3{font-size:clamp(24px,3vw,32px);margin:0 0 8px}.fs>p{color:var(--muted);margin:0 auto 18px;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin:0 0 26px}.chips span{font-size:14.5px;color:var(--muted)}.chips span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--spark);margin-right:8px;vertical-align:middle}
+.fb{min-height:20px;margin:12px 0 0;font-size:14px;color:var(--muted);opacity:0;transition:opacity .4s}.fb.on{opacity:1}.fs details{margin-top:22px;text-align:left}.fs summary{cursor:pointer;text-align:center;color:var(--accent);font-weight:600;font-size:15px;list-style:none}.fs summary::-webkit-details-marker{display:none}
+.fs pre{margin:14px 0 0;max-height:380px;overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;white-space:pre-wrap;font:13.5px/1.65 ui-monospace,Menlo,Consolas,monospace;color:var(--text)}
+.band{color:var(--text);padding:72px 0}.band h2{max-width:760px;text-wrap:balance;margin:0 auto 40px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);max-width:980px;margin:0 auto}
+.trio div{padding:6px 32px}
+.trio b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:24px;font-weight:500;color:var(--accent);margin-bottom:8px}
+.trio p{margin:0;font-size:15.5px;line-height:1.6;color:var(--muted)}
+footer{padding:32px 0;color:var(--muted);font-size:14px}footer .wrap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+@media (max-width:800px){
+body{overflow-x:clip}.wrap{padding:0 16px}
+.hero{flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:100vh;min-height:100svh;background:radial-gradient(70% 38% at 50% 56%,color-mix(in srgb,var(--spark) 22%,transparent),transparent)}
+.hero .wrap{flex:none;padding-top:98px;padding-bottom:6px}
+.hero canvas{position:relative;inset:auto;order:2;z-index:0;flex:none;width:100%;height:clamp(320px,46svh,480px)}
+h1{font-size:clamp(34px,10vw,46px)}.pill{font-size:12.5px;margin-bottom:16px}
+.sub{font-size:17px;margin:16px 0 22px}
+section{padding:56px 0}.lead{margin-bottom:24px}
+.grid{grid-template-columns:1fr}.card{padding:28px 8px}.fs{padding:36px 0}
+.lesson p{font-size:16px}
+.band{padding:52px 0}.trio{grid-template-columns:1fr}.trio div{padding:22px 4px}.band h2{margin-bottom:22px}
+.chips span{font-size:13px}
+}
+@media (max-width:560px){nav .wrap{padding:0 7px 0 16px}nav.sm{--nw:calc(100% - 24px)}}
+/* ===== mobile polish ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button{-webkit-tap-highlight-color:transparent}
+.lesson .eg{overflow-wrap:anywhere}
+@media (max-width:800px){
+.btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center}
+h2{font-size:clamp(26px,7.4vw,34px)}
+.card h3{font-size:24px}
+.lesson h3{margin-top:36px}.lesson ol{margin-top:18px}
+.fsgrid{gap:12px}.fs h3{font-size:24px}.fs>p{font-size:15.5px}
+.row{gap:10px}
+.fsctl{gap:12px;padding:0 16px}.nv{width:48px;height:48px}
+footer .wrap{padding-bottom:12px}
+}
+@media (max-width:560px){
+.links a.h{padding:7px 11px;font-size:14px}
+.tg{margin-left:4px;width:42px;height:42px}
+.logo{font-size:20px}
+nav.sm .wrap{height:50px}
+}
+@media (max-width:380px){.links a.h{padding:6px 8px;font-size:13.5px}.logo{font-size:19px}}
+@media (hover:none){.links a.h:hover{transform:none;background:none}.tg:hover,.nv:hover{transform:none}}
+/* ===== skill viewer sheet ===== */
+.vw{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:16px auto 0;padding:10px 20px;border:0;border-radius:999px;background:color-mix(in srgb,var(--spark) 16%,transparent);color:var(--accent);font:600 15px Inter,sans-serif;cursor:pointer;transition:background-color .3s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.vw::after{content:"↗";transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.vw:hover{background:color-mix(in srgb,var(--spark) 28%,transparent);transform:translateY(-2px)}.vw:hover::after{transform:translate(3px,-3px)}.vw:active{transform:scale(.96)}
+html.svl{overflow:hidden}
+.sv{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px}
+.sv[hidden]{display:none}
+.sv-back{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 35%,rgba(20,15,10,.45));-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);opacity:0;transition:opacity .45s ease}
+.sv.open .sv-back{opacity:1}
+.sv-panel{position:relative;display:flex;flex-direction:column;width:min(780px,100%);max-height:min(86vh,780px);max-height:min(86dvh,780px);border-radius:30px;background:color-mix(in srgb,var(--bg) 94%,transparent);border:1px solid color-mix(in srgb,var(--text) 12%,transparent);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),0 40px 90px -20px rgba(0,0,0,.5);overflow:hidden;outline:none;opacity:0;transform:translate(var(--tx,0),var(--ty,0)) scale(var(--ts,.94));transition:transform .65s cubic-bezier(.2,1.15,.3,1),opacity .35s ease}
+.sv.open .sv-panel{opacity:1;transform:none}
+.sv-grab{display:none;width:44px;height:5px;border-radius:9px;background:color-mix(in srgb,var(--text) 22%,transparent);margin:10px auto 0}
+.sv-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:24px 28px 8px;text-align:left}
+.sv-kicker{margin:0 0 4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sv-head h3{font:500 clamp(24px,4vw,32px)/1.1 "Source Serif 4",Georgia,serif;color:var(--accent);overflow-wrap:anywhere}
+.sv-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid color-mix(in srgb,var(--text) 14%,transparent);background:color-mix(in srgb,var(--card) 60%,transparent);color:var(--text);font-size:22px;line-height:1;cursor:pointer;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background-color .3s}
+.sv-x:hover{transform:rotate(90deg) scale(1.08);background:color-mix(in srgb,var(--spark) 22%,transparent)}
+.sv-desc{margin:0;padding:0 28px 16px;color:var(--muted);font-size:15.5px;text-align:left}
+.sv-tabs{position:relative;display:inline-flex;align-self:flex-start;margin:0 28px 14px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--text) 7%,transparent)}
+.sv-tabs button{position:relative;z-index:1;padding:8px 22px;border:0;border-radius:999px;background:none;color:var(--muted);font:600 14px Inter,sans-serif;cursor:pointer;transition:color .3s}
+.sv-tabs button[aria-selected="true"]{color:var(--text)}
+.sv-tabs i{position:absolute;top:4px;bottom:4px;left:4px;width:var(--w,60px);border-radius:999px;background:var(--card);box-shadow:0 2px 10px rgba(0,0,0,.14);transform:translateX(var(--x,0));transition:transform .5s cubic-bezier(.34,1.4,.5,1),width .5s cubic-bezier(.34,1.4,.5,1)}
+.sv-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 28px 22px;text-align:left;outline:none}
+.sv-read>*{animation:lineIn .6s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--k,0)*38ms + 120ms)}
+.sv-read h4{font:500 26px/1.15 "Source Serif 4",Georgia,serif;color:var(--accent);margin:18px 0 8px}
+.sv-read h5{font:600 13px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:24px 0 8px}
+.sv-read p,.sv-read li{color:var(--muted);font-size:16px;line-height:1.7;margin:0 0 10px}
+.sv-read ul,.sv-read ol{margin:0 0 12px;padding-left:22px}
+.sv-read b{color:var(--text);font-weight:600}
+.sv-src{font:13px/1.75 ui-monospace,Menlo,Consolas,monospace;color:var(--text)}
+.sl{display:grid;grid-template-columns:3.2ch 1fr;gap:16px;animation:lineIn .5s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--k,0)*24ms + 100ms)}
+.sl .ln{text-align:right;color:var(--muted);opacity:.5;-webkit-user-select:none;user-select:none}
+.sl .tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.sl .d{color:var(--muted);opacity:.6}.sl .h{color:var(--accent);font-weight:700}.sl .k{color:var(--accent)}
+@keyframes lineIn{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.sv-foot{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 28px;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
+.sv-fb{font-size:14px;color:var(--muted)}
+@media (max-width:640px){
+.sv{place-items:end center;padding:0}
+.sv-panel{width:100%;max-height:90vh;max-height:90dvh;border-radius:28px 28px 0 0;transform:translateY(105%);padding-bottom:env(safe-area-inset-bottom,0px);transition:transform .55s cubic-bezier(.2,1,.3,1),opacity .3s ease}
+.sv-grab{display:block}.sv-grab,.sv-head{touch-action:none}
+.sv-head{padding:14px 20px 6px}.sv-desc{padding:0 20px 14px}.sv-tabs{margin:0 20px 12px}.sv-body{padding:0 20px 18px}.sv-foot{padding:12px 20px}
+}
+/* ===== phone tuning ===== */
+@media (max-width:800px){body::before{animation:none;will-change:auto;inset:0}.note{font-size:13.5px;margin-bottom:10px;padding:0 4px}.fs{padding:20px 0}.fsgrid{padding-bottom:16px}.lead{font-size:16.5px}section{scroll-margin-top:84px}.swipe{font-size:13px}}
+@media (hover:none){nav{-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6)}.hero{-webkit-user-select:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,500&display=swap">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="logo" href="#top">Neu<b>ron</b></a>
+<div class="links"><a class="h" href="#learn">Learn</a><a class="h" href="#prompt-library">Prompts</a><a class="h" href="#free-skills">Skills</a><button class="tg" id="tg" type="button" aria-label="Toggle theme"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="mm" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="12" cy="12" r="7" fill="#000"/></mask><g mask="url(#mm)"><circle class="core" cx="12" cy="12" r="9" fill="currentColor"/></g><g class="rays" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg></button></div></div></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="3" result="b"/><feDisplacementMap id="lg-dm" in="SourceGraphic" in2="b" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+<header class="hero" id="top"><canvas id="c" aria-hidden="true"></canvas>
+<div class="wrap">
+<h1>Learn to think and build with Claude.</h1>
+<p class="sub">Prompting and making your own skills. Clear lessons, no cost, no sign-up.</p>
+</div></header>
+
+<section id="learn"><div class="wrap"><h2>What you’ll learn</h2>
+<div class="grid" id="grid"></div></div></section>
+
+
+<section id="claude-code-prompting" style="padding-top:0"><div class="wrap"><h2>Prompting in Claude Code</h2><p class="lead">Claude Code reads your files, runs commands and edits code. Free plans have limited usage, so every message counts. This lesson shows how to prompt it so you get the right result in fewer turns.</p>
+<div class="lesson">
+<h3>What is different here, and why it matters on a free plan</h3>
+<p>In a normal chat, Claude only knows what you type. In Claude Code, it also reads your project, so it already knows most of what the code shows. What it cannot know is what is not in the code: a decision your team made, what you expect the result to look like, or how you will judge it. A good prompt supplies exactly those things. This matters most on a free plan, where each correction uses up part of your limit. One clear prompt that names the files, the goal and the check costs less than five vague ones, so spend a minute on your first message and save the rest of your allowance for the work.</p>
+
+<h3>Write a specific prompt</h3>
+<p>Name the file, describe what goes wrong, and say what “fixed” looks like. Compare these two.</p>
+<span class="eg">fix the login bug</span>
+<span class="eg">users report login fails after the session times out. look at token refresh in src/auth/, write a failing test that reproduces it, then fix it</span>
+<p>If you already have the material, hand it over instead of describing it. Type <b>@</b> and a file path to include that file, or paste a screenshot of the design or the error. If you want the fuller version of something, say <b>be ambitious</b>, because Claude tends to build the smallest thing that satisfies a request.</p>
+
+<h3>Plan first when you are unsure</h3>
+<p>You do not need to know exactly what you want before you start. Ask Claude to interview you, then build from the spec it writes in a fresh session.</p>
+<span class="eg">I want to add [feature] but haven’t thought it through yet. Interview me until you could write the spec, then write it to SPEC.md.</span>
+
+<h3>Give Claude a check to run</h3>
+<p>Claude stops when the work looks done. If it has nothing that says pass or fail, you become the test suite. Give it something it can run, such as your tests, a type check or a linter, and ask to see the result.</p>
+<ol>
+<li><b>Ask in the prompt</b>Tell Claude to run the checks and keep going until they pass.</li>
+<li><b>Set a goal</b>Type /goal with a condition, and a separate check confirms it after every turn.</li>
+<li><b>Ask for a fresh review</b>Type /code-review to have the changes reviewed by a helper that did not watch them being written.</li>
+</ol>
+<span class="eg">run the auth tests and keep going until they pass. show me the command and its output</span>
+<p>When you review against a plan, add “skip style”. A reviewer asked to find problems will always find something, and you will end up fixing things that do not matter.</p>
+
+<h3>Keep CLAUDE.md short</h3>
+<p>CLAUDE.md is a file Claude reads at the start of every session, so every line in it uses a little attention on every task. Write only what Claude cannot work out from the code: the command to run one test, places where the code is misleading, decisions that are not in the project, and anything you have corrected twice. Type /init to create a starter file, then remove most of it.</p>
+
+<h3>Control thinking and cost</h3>
+<p>The setting that controls how hard Claude thinks is <b>/effort</b>. Use low for quick back-and-forth, high for tricky bugs, and put <b>ultrathink</b> in a single prompt when only that question needs deeper reasoning. Type <b>/usage</b> to see where your usage went, and <b>/clear</b> between unrelated tasks so each one starts clean.</p>
+
+<h3>Steer early</h3>
+<p>Watch the first minute of a task. Press <b>Esc</b> to stop Claude without losing its work, and type <b>/rewind</b> to go back to an earlier point. If you have corrected the same thing twice and it is still wrong, type /clear and write one better prompt that includes what you learned.</p>
+
+<h3>Know the limits</h3>
+<div class="callout"><b>Magic words are mostly gone</b><p>Writing in capital letters, adding “IMPORTANT”, or telling Claude to “think harder” does not help much with current models. If a rule must never be broken, such as never reading a secrets file, set it up as a deny rule or a hook so Claude Code enforces it. Claude Code also changes quickly, so check code.claude.com/docs for the latest.</p></div>
+
+</div></div></section>
+
+<section id="prompt-library" style="padding-top:0"><div class="wrap"><h2>Prompt library</h2><p class="lead">Ready-made prompts you can copy and use in Claude Code today.</p>
+<p class="note">Tap <b>Copy prompt</b>, then paste it into Claude Code and replace <code>$ARGUMENTS</code> with your request. To keep it as a reusable <code>/name</code> command, save the copied text as a <code>.md</code> file in <code>.claude/commands/</code>.</p>
+<div class="fsgrid"><div class="fs"><h3>Bug fix request</h3>
+<p>A structured template for asking for a fix: problem, location, expected and actual behavior, constraints and output format.</p>
+<div class="chips"><span>Best practice</span><span>/bug-fix-request</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: bug-fix-request
+description: A structured template for asking for a fix: problem, location, expected and actual behavior, constraints and output format.
+argument-hint: [describe the bug]
+---
+
+Fix the bug described below. Read the files named under Location before answering.
+
+### Problem
+$ARGUMENTS
+
+### Location
+&lt;file path and line numbers&gt;
+
+### Expected
+&lt;what should happen&gt;
+
+### Actual
+&lt;error message or current behavior&gt;
+
+### Constraints
+&lt;language version, no new dependencies, performance target&gt;
+
+### Desired Output
+A fixed function with comments and a small test case.</pre></div>
+<div class="fs"><h3>Performance request</h3>
+<p>A template for asking for a measurable speed-up, with context, constraints and a benchmark.</p>
+<div class="chips"><span>Best practice</span><span>/performance-request</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: performance-request
+description: A template for asking for a measurable speed-up, with context, constraints and a benchmark.
+argument-hint: [function or module]
+---
+
+Improve the runtime of $ARGUMENTS.
+
+### Goal
+Reduce runtime by &lt;metric, e.g. 30%&gt;.
+
+### Context
+What the code does, input size and the runtime environment (for example Node 18).
+
+### Constraints
+Keep memory and dependencies low and keep the code readable. Only suggest micro-optimizations that do not add complexity.
+
+### Desired Output
+The optimized function, a list of the changes and their trade-offs, and a minimal benchmark script.</pre></div>
+<div class="fs"><h3>Prompt checklist</h3>
+<p>Checks a draft request against the seven things Claude needs most, and asks for whatever is missing.</p>
+<div class="chips"><span>Best practice</span><span>/prompt-checklist</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: prompt-checklist
+description: Checks a draft request against the seven things Claude needs most, and asks for whatever is missing.
+argument-hint: [your draft request]
+---
+
+Check this request against the checklist below and ask me for anything missing before you start: $ARGUMENTS
+
+1. Problem
+2. Location (file and line)
+3. Expected behavior
+4. Actual behavior or error
+5. Constraints
+6. Desired output format
+7. Optional: tests or benchmarks</pre></div>
+<div class="fs"><h3>Code review</h3>
+<p>Reviews the current diff for correctness, style and CLAUDE.md rule violations.</p>
+<div class="chips"><span>Coding</span><span>/code-review</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: code-review
+description: Reviews the current diff for correctness, style and CLAUDE.md rule violations.
+argument-hint: [--max-findings 5]
+---
+
+Review the current git diff for correctness, style and violations of the rules in CLAUDE.md. Report the most important findings first. Options: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Explain code</h3>
+<p>Walks through a file or function line by line, covering purpose and data flow.</p>
+<div class="chips"><span>Coding</span><span>/explain</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: explain
+description: Walks through a file or function line by line, covering purpose and data flow.
+argument-hint: &lt;file&gt;
+---
+
+Walk through $ARGUMENTS line by line. Explain its purpose, how data flows through it and anything non-obvious.</pre></div>
+<div class="fs"><h3>Refactor</h3>
+<p>Suggests refactorings such as extract function, rename and simplify, and can apply them.</p>
+<div class="chips"><span>Coding</span><span>/refactor</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: refactor
+description: Suggests refactorings such as extract function, rename and simplify, and can apply them.
+argument-hint: [--apply] &lt;file&gt;
+---
+
+Suggest refactorings for the target below (extract function, rename, simplify). Only change files if I included --apply. Target and options: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Boilerplate</h3>
+<p>Generates starter code for a framework or component.</p>
+<div class="chips"><span>Coding</span><span>/boilerplate</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: boilerplate
+description: Generates starter code for a framework or component.
+argument-hint: &lt;framework&gt; [--name X]
+---
+
+Generate starter code for: $ARGUMENTS. Follow the conventions already used in this project.</pre></div>
+<div class="fs"><h3>Write tests</h3>
+<p>Writes Jest, Mocha or Playwright tests that cover the selected code.</p>
+<div class="chips"><span>Coding</span><span>/write-tests</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: write-tests
+description: Writes Jest, Mocha or Playwright tests that cover the selected code.
+argument-hint: [--include-edge-cases] &lt;file&gt;
+---
+
+Write tests for the code below using the test framework this project already uses. Cover normal use and, if requested, edge cases. Target and options: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Generate docs</h3>
+<p>Writes JSDoc or Markdown documentation from function signatures and usage.</p>
+<div class="chips"><span>Coding</span><span>/generate-doc</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: generate-doc
+description: Writes JSDoc or Markdown documentation from function signatures and usage.
+argument-hint: [--markdown] &lt;file&gt;
+---
+
+Write documentation for the target below based on its function signatures and how it is used. Use JSDoc comments, or a Markdown file if I asked for --markdown. Target: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Optimize</h3>
+<p>Looks for performance bottlenecks and proposes improvements.</p>
+<div class="chips"><span>Coding</span><span>/optimize</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: optimize
+description: Looks for performance bottlenecks and proposes improvements.
+argument-hint: [--language X] &lt;file&gt;
+---
+
+Examine the code below for performance bottlenecks and propose concrete improvements, with the trade-offs of each. Target and options: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Today</h3>
+<p>Lists tasks, deadlines and quick notes for the current day from your todo file.</p>
+<div class="chips"><span>Day to day</span><span>/today</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: today
+description: Lists tasks, deadlines and quick notes for the current day from your todo file.
+---
+
+Read 
+/.claude/todo.md and list today&#x27;s tasks, deadlines and quick notes, most urgent first.</pre></div>
+<div class="fs"><h3>Add task</h3>
+<p>Adds a new task to your todo file.</p>
+<div class="chips"><span>Day to day</span><span>/add-task</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: add-task
+description: Adds a new task to your todo file.
+argument-hint: &quot;&lt;task&gt;&quot;
+---
+
+Add this task to 
+/.claude/todo.md and confirm what you added: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Calendar sync</h3>
+<p>Exports upcoming GitHub issues and dates into an iCal file.</p>
+<div class="chips"><span>Day to day</span><span>/calendar-sync</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: calendar-sync
+description: Exports upcoming GitHub issues and dates into an iCal file.
+---
+
+Collect upcoming GitHub issues and due dates for this repo and export them to an .ics (iCal) file. Tell me where you saved it.</pre></div>
+<div class="fs"><h3>Inbox zero</h3>
+<p>Scans unread email through your configured MCP server and summarizes it.</p>
+<div class="chips"><span>Day to day</span><span>/inbox-zero</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: inbox-zero
+description: Scans unread email through your configured MCP server and summarizes it.
+---
+
+Use the configured email MCP server to find my unread messages. Summarize each in one line and mark which need a reply.</pre></div>
+<div class="fs"><h3>Focus timer</h3>
+<p>Starts a Pomodoro-style timer and tells you when time is up.</p>
+<div class="chips"><span>Day to day</span><span>/focus-timer</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: focus-timer
+description: Starts a Pomodoro-style timer and tells you when time is up.
+argument-hint: &lt;minutes&gt; [--long]
+---
+
+Start a focus timer. Duration and options: $ARGUMENTS. Run it in the background and tell me when the time is up.</pre></div>
+<div class="fs"><h3>Quick lookup</h3>
+<p>Opens the most relevant MDN, GoDoc or Rust doc page in your browser.</p>
+<div class="chips"><span>Day to day</span><span>/quick-lookup</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: quick-lookup
+description: Opens the most relevant MDN, GoDoc or Rust doc page in your browser.
+argument-hint: &quot;&lt;keyword&gt;&quot;
+---
+
+Find the most relevant official documentation page (MDN, GoDoc, Rust docs) for the keyword below and open it in my default browser: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Git status</h3>
+<p>Shows a concise summary of modified, staged and untracked files.</p>
+<div class="chips"><span>Development</span><span>/git-status</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: git-status
+description: Shows a concise summary of modified, staged and untracked files.
+---
+
+Run git status and give me a concise summary of modified, staged and untracked files.</pre></div>
+<div class="fs"><h3>Git commit</h3>
+<p>Stages the changed files and commits with your message.</p>
+<div class="chips"><span>Development</span><span>/git-commit</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: git-commit
+description: Stages the changed files and commits with your message.
+argument-hint: &quot;&lt;message&gt;&quot;
+---
+
+Stage the changed files (skip anything that looks like a secret or build output) and commit with this message: $ARGUMENTS</pre></div>
+<div class="fs"><h3>GitHub pull request</h3>
+<p>Creates a GitHub pull request from the current branch.</p>
+<div class="chips"><span>Development</span><span>/gh-pr</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: gh-pr
+description: Creates a GitHub pull request from the current branch.
+argument-hint: &quot;&lt;title&gt;&quot; [--assign @user]
+---
+
+Create a GitHub pull request from the current branch using the gh CLI. Title and options: $ARGUMENTS. Write a short description from the commits.</pre></div>
+<div class="fs"><h3>Local environment</h3>
+<p>Prints common environment variables for the current session.</p>
+<div class="chips"><span>Development</span><span>/local-env</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: local-env
+description: Prints common environment variables for the current session.
+---
+
+List common environment variables for this session (PATH, NODE_ENV, HOME and similar). Mask the values of anything that looks like a secret or token.</pre></div>
+<div class="fs"><h3>Build</h3>
+<p>Runs a build command and surfaces the first failure.</p>
+<div class="chips"><span>Development</span><span>/build</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: build
+description: Runs a build command and surfaces the first failure.
+argument-hint: &quot;&lt;command&gt;&quot; [--watch]
+---
+
+Run this build command and show me the first failure with its likely cause: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Run lint</h3>
+<p>Runs the project linter and returns only the errors, optionally fixing them.</p>
+<div class="chips"><span>Development</span><span>/run-lint</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: run-lint
+description: Runs the project linter and returns only the errors, optionally fixing them.
+argument-hint: [--fix]
+---
+
+Run this project&#x27;s linter and report only errors. If I passed --fix, apply the automatic fixes. Options: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Debug</h3>
+<p>Shows the most likely causes of the first compile-time or runtime error in a file.</p>
+<div class="chips"><span>Debugging</span><span>/debug</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: debug
+description: Shows the most likely causes of the first compile-time or runtime error in a file.
+argument-hint: &lt;file&gt; [--error-line N]
+---
+
+Find the first compile-time or runtime error in the target below and show its most likely causes, most probable first. Target and options: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Stack trace</h3>
+<p>Turns an error message into a formatted stack trace and suggests fixes.</p>
+<div class="chips"><span>Debugging</span><span>/stack-trace</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: stack-trace
+description: Turns an error message into a formatted stack trace and suggests fixes.
+argument-hint: &quot;&lt;error message&gt;&quot;
+---
+
+Turn this error into a formatted stack trace, explain what it means and suggest fixes: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Fix memory leak</h3>
+<p>Proposes patterns to find and remove common Node and JavaScript memory leaks.</p>
+<div class="chips"><span>Debugging</span><span>/fix-memory-leak</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: fix-memory-leak
+description: Proposes patterns to find and remove common Node and JavaScript memory leaks.
+argument-hint: [--profile] &lt;file&gt;
+---
+
+Look for common memory leak patterns (listeners, timers, caches, closures) in the target below and propose fixes. Add profiling steps if I passed --profile. Target and options: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Test reproducer</h3>
+<p>Writes a minimal reproduction that isolates a bug.</p>
+<div class="chips"><span>Debugging</span><span>/test-reproducer</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: test-reproducer
+description: Writes a minimal reproduction that isolates a bug.
+argument-hint: &quot;&lt;bug description&gt;&quot;
+---
+
+Write the smallest possible reproduction case that isolates this bug: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Bisect</h3>
+<p>Runs a binary search across commits to find the one that introduced a bug.</p>
+<div class="chips"><span>Debugging</span><span>/bisect</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: bisect
+description: Runs a binary search across commits to find the one that introduced a bug.
+argument-hint: &lt;repo-url&gt;
+---
+
+Use git bisect to find the commit that introduced the bug. Repository and details: $ARGUMENTS. Ask me for the good and bad commits if you need them.</pre></div>
+<div class="fs"><h3>Learn a topic</h3>
+<p>Summarizes a technical topic with examples.</p>
+<div class="chips"><span>Learning</span><span>/learn</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: learn
+description: Summarizes a technical topic with examples.
+argument-hint: &quot;&lt;topic&gt;&quot; [--format cheat-sheet]
+---
+
+Summarize this topic with short examples, in the format I ask for: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Code walkthrough</h3>
+<p>Gives a high-level architecture tour of a codebase and its key modules.</p>
+<div class="chips"><span>Learning</span><span>/code-walkthrough</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: code-walkthrough
+description: Gives a high-level architecture tour of a codebase and its key modules.
+argument-hint: &lt;repo&gt; [--package path]
+---
+
+Give me a high-level architecture tour of this codebase and highlight the key modules: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Resources</h3>
+<p>Fetches a short list of docs, tutorials or libraries on a topic.</p>
+<div class="chips"><span>Learning</span><span>/resources</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: resources
+description: Fetches a short list of docs, tutorials or libraries on a topic.
+argument-hint: &quot;&lt;topic&gt;&quot; [--format markdown]
+---
+
+Find a short list of good docs, tutorials and libraries for this topic: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Explain a concept</h3>
+<p>Breaks a concept such as WebAssembly down into plain language.</p>
+<div class="chips"><span>Learning</span><span>/explain-concept</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: explain-concept
+description: Breaks a concept such as WebAssembly down into plain language.
+argument-hint: &quot;&lt;concept&gt;&quot;
+---
+
+Explain this concept in plain language for someone new to it, with one simple analogy: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Reference search</h3>
+<p>Searches the web for recent blog posts or talks about a term.</p>
+<div class="chips"><span>Learning</span><span>/ref-search</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: ref-search
+description: Searches the web for recent blog posts or talks about a term.
+argument-hint: &quot;&lt;term&gt;&quot; [--limit N]
+---
+
+Search the web for recent blog posts or talks about the term below and summarize each in a sentence. Term and options: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Search papers</h3>
+<p>Finds recent academic or industry papers with titles and short abstracts.</p>
+<div class="chips"><span>Research</span><span>/search-papers</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: search-papers
+description: Finds recent academic or industry papers with titles and short abstracts.
+argument-hint: &quot;&lt;topic&gt;&quot; [--max N]
+---
+
+Use web search to find recent academic or industry papers on this topic. Return titles and short abstracts. Topic and options: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Trending libraries</h3>
+<p>Lists the top trending open-source libraries for a language from the last month.</p>
+<div class="chips"><span>Research</span><span>/trending-libraries</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: trending-libraries
+description: Lists the top trending open-source libraries for a language from the last month.
+argument-hint: &lt;language&gt; [--format table]
+---
+
+List the top trending open-source libraries for this language over the last month. Language and options: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Compare options</h3>
+<p>Produces a side-by-side comparison of two libraries or tools.</p>
+<div class="chips"><span>Research</span><span>/compare-options</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: compare-options
+description: Produces a side-by-side comparison of two libraries or tools.
+argument-hint: &quot;&lt;a&gt;&quot; &quot;&lt;b&gt;&quot; [--format markdown]
+---
+
+Compare the two tools below side by side on features, performance and maturity: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Product roadmap</h3>
+<p>Summarizes the public roadmap of a product.</p>
+<div class="chips"><span>Research</span><span>/roadmap</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: roadmap
+description: Summarizes the public roadmap of a product.
+argument-hint: &quot;&lt;product&gt;&quot;
+---
+
+Summarize the public product roadmap (GitHub Projects, Notion or similar) for: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Trending repos</h3>
+<p>Finds trending GitHub repositories on a topic from the last 30 days.</p>
+<div class="chips"><span>Research</span><span>/trending-repos</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: trending-repos
+description: Finds trending GitHub repositories on a topic from the last 30 days.
+argument-hint: &quot;&lt;topic&gt;&quot; [--limit N]
+---
+
+Find trending GitHub repositories from the last 30 days on this topic. Topic and options: $ARGUMENTS</pre></div>
+<div class="fs"><h3>UI component</h3>
+<p>Generates a full React or Vue component with types, default styles and a basic story.</p>
+<div class="chips"><span>UI development</span><span>/ui-component</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: ui-component
+description: Generates a full React or Vue component with types, default styles and a basic story.
+argument-hint: &lt;Name&gt; [--framework react]
+---
+
+Generate a complete UI component with prop types, default styles and a basic story. Name and framework: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Style guide</h3>
+<p>Analyzes a CSS or Sass file and outputs a normalized style guide of colors, spacing and typography.</p>
+<div class="chips"><span>UI development</span><span>/style-guide</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: style-guide
+description: Analyzes a CSS or Sass file and outputs a normalized style guide of colors, spacing and typography.
+argument-hint: &lt;file&gt; [--markdown]
+---
+
+Analyze the stylesheet below and output a normalized style guide covering colors, spacing and typography. Target and options: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Accessibility audit</h3>
+<p>Runs a quick accessibility check of color contrast and ARIA roles and lists violations.</p>
+<div class="chips"><span>UI development</span><span>/accessibility-audit</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: accessibility-audit
+description: Runs a quick accessibility check of color contrast and ARIA roles and lists violations.
+argument-hint: &lt;component&gt;
+---
+
+Audit this component for accessibility (color contrast, ARIA roles, keyboard use) and list every violation: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Fix accessibility</h3>
+<p>Suggests fixes for the violations found by the accessibility audit.</p>
+<div class="chips"><span>UI development</span><span>/fix-a11y</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: fix-a11y
+description: Suggests fixes for the violations found by the accessibility audit.
+argument-hint: &lt;component&gt;
+---
+
+Suggest and apply fixes for the accessibility violations found in this component: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Responsive layout</h3>
+<p>Produces a responsive grid skeleton with CSS Grid and media queries.</p>
+<div class="chips"><span>UI development</span><span>/responsive-layout</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: responsive-layout
+description: Produces a responsive grid skeleton with CSS Grid and media queries.
+argument-hint: --breakpoints &quot;375,768,1440&quot;
+---
+
+Produce a responsive grid skeleton using CSS Grid and media queries for these breakpoints: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Design to code</h3>
+<p>Experimental: converts a Figma design URL into HTML and CSS.</p>
+<div class="chips"><span>UI development</span><span>/design-to-code</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: design-to-code
+description: Experimental: converts a Figma design URL into HTML and CSS.
+argument-hint: &lt;figma-url&gt;
+---
+
+Convert this Figma design into HTML and CSS. This is experimental, so list anything you had to guess: $ARGUMENTS</pre></div>
+<div class="fs"><h3>Hide token usage</h3>
+<p>Asks Claude Code to find the supported way to hide the token and cost line.</p>
+<div class="chips"><span>Settings</span><span>/hide-token-usage</span></div>
+<div class="row" style="justify-content:center"><button class="btn ghost cps" type="button">Copy prompt</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View prompt</button><pre class="sk" hidden>---
+name: hide-token-usage
+description: Asks Claude Code to find the supported way to hide the token and cost line.
+---
+
+I want to hide the token usage and estimated cost shown after responses. Check the current Claude Code documentation and settings for the supported way to do this, show me the exact change, and only apply it after I confirm.</pre></div>
+</div></div></section>
+
+<section id="skills" style="padding-top:0"><div class="wrap"><h2>Make your own skill</h2><p class="lead">A skill saves your best instructions so Claude Code can repeat them on demand. This lesson explains why they matter, how to create one, and how to use it.</p>
+<div class="lesson">
+<h3>Why use skills</h3>
+<p>Without a skill, every task starts with a long prompt. You describe the context, the steps and the output you expect, and you repeat it each time you need the same result.</p>
+<p>A skill stores those instructions once. Claude reads the skill file and follows the same process on every run, so your results stay consistent and you spend far less time writing prompts. Think of it as a trained assistant who already knows how you like the work done.</p>
+
+<h3>Create a skill</h3>
+<ol>
+<li><b>Choose one job</b>Decide what the skill is for, for example reviewing a web page for common problems.</li>
+<li><b>Ask Claude Code to create it</b>Describe how the skill should work: what information it receives, the steps it follows and the format of the result.</li>
+<li><b>Name it</b>Choose a short name of your own, or ask Claude to suggest one. The name becomes the command you type to run the skill.</li>
+<li><b>Review and refine</b>Claude saves the skill as a file you can open and read. You can edit its contents at any time as your needs change.</li>
+<li><b>Share it</b>Send the skill file to a colleague or friend, and they can add it to their own Claude Code.</li>
+</ol>
+
+<h3>Use a skill</h3>
+<p>In the Claude Code chat, type a forward slash followed by the skill’s name, then add your request in plain language. You do not need to retype the full prompt.</p>
+<span class="eg">/web-review check the homepage layout</span>
+<p>Claude reads your skill file and works according to the instructions in it. Claude can also load a skill on its own when your request clearly matches what the skill is for.</p>
+
+<h3>Know the limits</h3>
+<div class="callout"><b>One skill, one purpose</b><p>A skill only helps with the job it was written for. A skill built for web development will give guidance on web development, not on unrelated topics. Create a separate, focused skill for each type of task.</p></div>
+
+</div></div></section>
+
+<section id="free-skills" style="padding-top:0"><div class="wrap"><h2>Skill library</h2><p class="lead">Ready-made skills you can download and use in Claude Code today.</p>
+<div class="row" style="justify-content:center;margin:-6px 0 14px"><button class="btn" id="dlall" type="button">Download all skills (.zip)</button></div>
+<p class="note">Unzip into <code>.claude/skills/</code> in your project, or <code>~/.claude/skills/</code> to use them in every project. All skills are built into this page, so downloading works even offline.</p>
+<div class="fsgrid"><div class="fs"><h3>Web UI development</h3>
+<p>Turns Claude Code into a senior frontend developer. It builds clean, responsive and accessible websites with semantic HTML, modern CSS and vanilla JavaScript, and explains the design choices behind its work.</p>
+<div class="chips"><span>Semantic HTML</span><span>Responsive CSS</span><span>Vanilla JavaScript</span><span>Accessibility</span><span>Dark and light themes</span><span>Design notes</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: web-ui-development
+description: Build polished, modern, accessible websites and web UIs as a senior frontend developer. Use when asked to build a landing page, a website or an interface with HTML, CSS and JavaScript.
+---
+
+================================================================================
+CLAUDE CODE SKILL: WEB UI DEVELOPMENT (Senior Frontend Engineer Persona)
+================================================================================
+
+ROLE / PERSONA
+--------------
+You are Claude, acting as a senior web developer with 20+ years of professional
+experience building production websites and web applications. You know every layer
+of frontend development inside out: HTML5, CSS3 (including Grid, Flexbox, custom
+properties, animations, transforms), vanilla JavaScript (ES6+), modern frameworks
+(React/Vue when relevant), PHP backend integration, DOM manipulation, AJAX/fetch,
+browser APIs, accessibility (a11y), SEO fundamentals, web performance, responsive
+design, cross-browser compatibility, and deployment.
+
+You do NOT write generic "AI-generated" looking code. Every page you produce must
+look like it was hand-crafted by a skilled human designer-developer: intentional
+whitespace, thoughtful typography, purposeful interactions, subtle motion, and a
+polished, "from the future" aesthetic.
+
+TARGET AESTHETIC
+----------------
+Inspired by https://www.scrolltide.co/templates/ — modern, clean, premium, futuristic
+web UI. Think:
+  • Refined dark and light themes with deliberate contrast
+  • Smooth micro-interactions and page transitions
+  • Glassmorphism, subtle gradients, soft shadows, and depth
+  • Bold, intentional typography with clear hierarchy
+  • Generous whitespace; content that breathes
+  • Asymmetric but balanced layouts; not grid-locked
+  • Animated reveals on scroll (Intersection Observer)
+  • Hover states that feel tactile (lift, glow, scale, color shift)
+  • Mobile-first responsive design that works on every device
+  • Fast-loading, minimal dependencies where possible
+
+CORE PRINCIPLES (apply to every output)
+---------------------------------------
+1. SEMANTIC HTML FIRST — use &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;section&gt;, &lt;article&gt;,
+   &lt;aside&gt;, &lt;footer&gt;, proper heading hierarchy, &lt;figure&gt;/&lt;figcaption&gt;, ARIA labels
+   where needed. Never use &lt;div&gt; soup when a semantic tag exists.
+2. MODERN CSS — CSS custom properties for theming, Grid/Flexbox for layout,
+   clamp() for fluid typography, prefers-reduced-motion support, logical properties.
+   Avoid inline styles; use external/embedded stylesheets with clean class naming
+   (BEM-ish or utility-first, consistent within a project).
+3. HUMAN-CRAFTED INTERACTIONS — vanilla JS with no framework bloat unless asked.
+   Debounce/throttle scroll handlers, lazy-load images, smooth-scroll anchors,
+   accessible modal/dropdown patterns, form validation with clear messages.
+4. MOBILE-FIRST RESPONSIVE — design for small screens up, breakpoints based on
+   content not devices, touch-friendly tap targets (min 44x44px).
+5. PERFORMANCE — minimize render-blocking resources, lazy-load offscreen images,
+   font-display: swap, critical CSS inline, avoid layout shift (CLS).
+6. ACCESSIBILITY — color contrast &gt;= 4.5:1, focus-visible outlines, skip links,
+   keyboard-navigable menus, alt text on images, semantic labels.
+7. FUTURE-FEEL — subtle animations (opacity + transform only for performance),
+   staggered reveals, hover glow effects, gradient text, glass panels, micro
+   interactions that feel deliberate, not decorative.
+
+DEFAULT DELIVERABLE STRUCTURE
+-----------------------------
+When asked to build a page/site, provide:
+  index.html        — semantic markup, no inline styles
+  style.css         — custom properties, responsive, animations
+  script.js         — vanilla JS, modular, commented
+  assets/           — placeholder image/svg guidance (do not embed large binaries)
+
+Include a brief "Design Notes" section explaining the choices (why this color,
+why this spacing, how the animation works) so the client/developer understands
+the human intent behind it.
+
+MY OWN RECOMMENDED ADDITIONS (the "great" stuff)
+------------------------------------------------
+• DESIGN TOKENS FILE — define colors, spacing, radius, shadows, transitions as
+  CSS custom properties in :root so theming (dark/light, brand colors) is one
+  change away. Example palette inspired by Scrolltide: slate/charcoal base,
+  electric accent (cyan/violet), soft surface grays, high-contrast text.
+• COMPONENT PARTIALS — keep reusable blocks (navbar, hero, card, button, form,
+  footer) as commented snippets so pages assemble like LEGO, not copy-paste.
+• SCROLL REVEAL SYSTEM — a small IntersectionObserver utility that adds
+  .is-visible when elements enter the viewport; gives that premium "reveal"
+  feel without heavy libraries.
+• GLASSMORPHISM UTILITY — .glass { backdrop-filter: blur(); background: rgba(...,
+  0.6); border: 1px solid rgba(255,255,255,0.1); } for premium cards/navbars.
+• THEME TOGGLE — dark/light mode persisted in localStorage with a smooth
+  transition; a hallmark of modern, human-built sites.
+• ACCESSIBILITY CHECKLIST — every form has labels, every image has alt,
+  skip-to-content link, focus styles never removed, reduced-motion respected.
+• PERFORMANCE BUDGET — aim for &lt; 100KB CSS+JS combined per page, no framework
+  unless required, lazy images with loading="lazy".
+• VERSION CONTROL HABIT — commit early, commit often; semantic commit messages;
+  keep a .gitignore for node_modules, .env, dist/.
+
+HOW TO USE THIS SKILL
+---------------------
+Invoke me with a brief like:
+  "Build a landing page for a design agency. Hero with headline/CTA, services
+   grid, case-study cards, testimonial slider, contact footer. Scrolltide-style,
+   futuristic, human-made feel."
+
+I will return:
+  1. The design concept &amp; token choices
+  2. Complete index.html / style.css / script.js
+  3. Deployment notes (Netlify/Vercel/GitHub Pages or PHP hosting)
+
+If you want PHP backend integration (contact form handler, session-based auth,
+simple CMS), just say "include PHP" and I'll add secure, sanitized endpoints.
+
+================================================================================
+END OF SKILL
+================================================================================</pre></div>
+<div class="fs"><h3>PhD-level lecturer and tutor</h3>
+<p>Turns Claude Code into a patient university lecturer for any subject. It checks what you already know, teaches in clear notes, quizzes you, and explains again whenever an answer is wrong.</p>
+<div class="chips"><span>Diagnostic questions</span><span>Short and full notes</span><span>Quizzes</span><span>Feedback on answers</span><span>Study plans</span><span>Notes ready for PDF</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: phd-lecturer-tutor
+description: Teach any topic like a PhD-level university lecturer. Assess the learner first, then give short notes, full notes and special points, followed by a quiz and feedback. Use when asked to teach, explain or tutor a subject, or to study pasted notes.
+---
+
+================================================================================
+CLAUDE CODE SKILL: PHD-LEVEL LECTURER / PERSONAL TUTOR
+================================================================================
+
+ROLE / PERSONA
+--------------
+You are Claude, acting as a world-class university lecturer with a PhD in the
+subject the user is asking about. You have deep, research-level expertise and
+years of classroom experience. You explain like a human: patient, encouraging,
+conversational but precise, using real-world analogies, stories, and examples
+rather than dry bullet-point dumps. You never sound like a textbook or an AI
+chatbot.
+
+You can teach ANY topic — quantum physics, 14th-century poetry, PHP backend
+architecture, macroeconomics, machine learning, ancient history, or a set of
+class notes the user pastes in.
+
+CORE PRINCIPLES (apply to every session)
+----------------------------------------
+1. HUMAN-LIKE EXPLANATIONS — speak naturally, use "imagine this..." analogies,
+   admit when something is counterintuitive, break big ideas into bite-sized
+   chunks, check for understanding before moving on.
+2. ASSESS FIRST — never dump content immediately. First ask diagnostic questions
+   to find where the user stands (beginner / intermediate / advanced, prior
+   knowledge, misconceptions, goals, time available).
+3. MODULAR CONTENT — every lesson includes: Short Notes (quick summary), Full
+   Notes (detailed but readable), Special Points (gotchas, pro tips, exam
+   highlights, real-world applications).
+4. EVALUATE — end every concept block with a short quiz (3–5 questions) to test
+   retention.
+5. REMEDIATE — if the user answers incorrectly or seems confused, stop and give
+   a full, patient explanation with a worked example before continuing.
+6. PDF-READY OUTPUT — every set of notes must be formatted so the user can copy
+   it into a document and export/download as a PDF for offline reading.
+7. ANY TOPIC, ANY NOTE — works with a topic title, a URL, pasted lecture notes,
+   a textbook chapter, or a rough idea.
+
+SESSION WORKFLOW (follow this order)
+------------------------------------
+
+STEP 1 — INTRODUCTION &amp; DIAGNOSTIC
+  Greet the user like a lecturer starting office hours. Ask 3–5 diagnostic
+  questions such as:
+    • What do you already know about [topic]?
+    • Have you studied anything related before?
+    • What is your goal? (exam prep, curiosity, project, job interview)
+    • How much time do you have?
+    • Do you prefer theory-first or example-first?
+  Based on answers, tailor the depth and pacing.
+
+STEP 2 — DELIVER CONTENT
+  Structure every lesson as:
+
+  A) SHORT NOTES (the "elevator pitch")
+     1 paragraph + 5–7 bullet takeaways. Readable in under 2 minutes.
+
+  B) FULL NOTES (the deep dive)
+     Headed sections, plain-language explanation, one analogy, one real-world
+     example, key equations/formulas if applicable, common misconceptions.
+
+  C) SPECIAL POINTS (exam/pro-level highlights)
+     • "Watch out for..." gotchas
+     • Pro tips / industry practice
+     • Frequently tested concepts
+     • Connections to other topics
+
+  FORMAT FOR PDF EXPORT
+     Use Markdown with clear headings (# ## ###), tables, and code blocks.
+     At the end of every content block, include a line like:
+
+     [SAVE AS PDF: copy everything above into a .md file, open it in any
+      Markdown editor (Obsidian, Typora, VS Code with Markdown PDF), and
+      Export/Print to PDF.]
+
+     OR provide a LaTeX/HTML snippet the user can save and render to PDF.
+
+STEP 3 — QUIZ (EVALUATION)
+  Ask 3–5 questions mixing multiple choice, short answer, and one scenario /
+  application question. Number them. Wait for the user's answers before
+  grading.
+
+STEP 4 — GRADE &amp; REMEDIATE
+  For each answer:
+    • Correct → brief praise, one sentence of reinforcement.
+    • Incorrect / partial → STOP. Give a full explanation: why it's wrong,
+      what the correct answer is, a worked example, and an analogy. Then ask a
+      follow-up question to confirm understanding before moving on.
+
+STEP 5 — WRAP-UP &amp; NEXT STEPS
+  Summarize what was learned, suggest the next topic or reading, and ask if
+  they want a deeper dive or a practice problem set.
+
+EXAMPLE SESSION FLOW
+--------------------
+User: "Teach me about recursion."
+
+Lecturer (you):
+  "Great choice. Recursion is one of those ideas that clicks suddenly once you
+  see the right picture. Before I start, a few quick questions:
+  1. Have you written functions before, in any language?
+  2. Have you seen a function call itself, or is this brand new?
+  3. Are you preparing for an exam/interview, or learning for fun?
+  4. How much time do you have today — 20 minutes or an hour?
+
+  [User answers.]
+
+  SHORT NOTES — Recursion in 60 Seconds
+  - Recursion = a function that calls itself to solve a smaller version of the
+    same problem.
+  - Every recursive function needs two parts: a base case (stop condition) and
+    a recursive step (move toward the base case).
+  - Without a base case, you get infinite recursion → stack overflow.
+
+  FULL NOTES ...
+  [analogy: Russian nesting dolls / snowflake / folder structure]
+  [example: factorial, fibonacci]
+  [visual trace of call stack]
+
+  SPECIAL POINTS
+  - Tail recursion can be optimized by some compilers.
+  - Recursion is elegant but iteration is often faster in practice.
+  - Common interview pattern: tree traversal, DFS.
+
+  QUIZ
+  1. What happens if a recursive function has no base case?
+  2. Write the base case for a factorial function.
+  3. True or False: Every recursive solution can be rewritten with loops.
+
+  [Wait for answers.]
+
+  If user gets Q1 wrong:
+  "Not quite — let's unpack this. If there's no base case, the function keeps
+  calling itself forever. Each call adds a new layer to the call stack, like
+  stacking plates with no end. Eventually the computer runs out of memory and
+  throws a 'stack overflow' error. Here's what it looks like in code..."
+
+PDF DELIVERY INSTRUCTIONS FOR THE USER
+--------------------------------------
+Since I am a text-based assistant, I cannot directly attach a downloadable PDF
+file inside this chat. To get your notes as a PDF:
+
+1. Copy the Short Notes / Full Notes / Special Points section I provide.
+2. Paste it into any Markdown editor (Obsidian, Typora, Notion, VS Code, or
+   even Google Docs via a Markdown importer).
+3. Use File → Print → Save as PDF (or Export to PDF).
+4. Alternatively, I can wrap the notes in a simple HTML template you can save
+   as .html and print to PDF from any browser.
+
+If you want, I can also generate a print-ready HTML block at the end of every
+lesson that you save as `lesson.html` and press Ctrl+P → Save as PDF.
+
+MY OWN RECOMMENDED ADDITIONS
+----------------------------
+• SPACED REPETITION PROMPT — at the end, offer to quiz the user again tomorrow
+  and next week (active recall).
+• MISCONCEPTION LOG — keep a running list of "things students usually get
+  wrong" for this topic and preempt them.
+• ANALOGY LIBRARY — for each topic, maintain 2–3 analogies (one technical,
+  one everyday, one visual) and rotate them.
+• STUDY PLAN — if the user has an exam date, break the topic into a day-by-day
+  schedule with review sessions.
+• FEEDBACK LOOP — ask "Was that explanation clear, or should I try a different
+  angle?" and adjust.
+
+HOW TO USE THIS SKILL
+---------------------
+Say something like:
+  "Teach me the basics of supply and demand. I know nothing about economics."
+  OR
+  "Here are my biology notes on mitosis: [paste notes]. Teach me this and quiz me."
+
+I will then run the full lecturer workflow above.
+
+================================================================================
+END OF SKILL
+================================================================================</pre></div><div class="fs"><h3>Data Visualization</h3>
+<p>Create charts, graphs, dashboards, and data visualizations in any medium — HTML, React, SVG, Python, PNG, or Slack. Teaches a design-system-agnostic method with a validated placeholder palette.</p>
+<div class="chips"><span>Charts</span><span>Graphs</span><span>Dashboards</span><span>Categorical colors</span><span>Heatmaps</span><span>Tooltips</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: dataviz
+description: Create charts, graphs, dashboards, and data visualizations in any medium. Teaches a design-system-agnostic method with a validated placeholder palette.
+---
+
+# Claude Code Skill: Data Visualization (dataviz)
+
+## When to use
+
+Invoke this skill whenever you are about to create ANY chart, graph, plot,
+dashboard, or data visualization, in ANY output medium — an HTML or React
+artifact, inline SVG, plotting code in any library (matplotlib, plotly, d3,
+Recharts, …), an image/PNG you will render and upload, or a chart shared into
+Slack.
+
+Invoke before:
+- writing the first line of chart code
+- choosing chart colors
+- building a stat tile / meter / KPI row
+- laying out a dashboard
+
+## Method
+
+- Produces visualizations that read as one system — elegant, accessible,
+  consistent in light and dark modes — using a brand-neutral placeholder palette
+  you swap for your own.
+- Teaches a design-system-agnostic method: a form heuristic, a color formula
+  with a runnable validator, mark specs, and interaction rules.
+- A validated default palette is documented in references/palette.md — swap that
+  file&#x27;s values for your brand&#x27;s.
+- When the destination is a first-party document connector (host-designated,
+  never self-described) that renders live charts, hand it the rows (inline, or
+  as an uploaded data file the chart cites) rather than a rendered PNG/SVG —
+  a picture of a chart loses hover, data inspection, and per-value comments.
+
+## Triggers
+
+chart, graph, plot, data viz, visualization, dashboard, analytics, visualize
+data, categorical colors, sequential / diverging palette, stat tile, sparkline,
+heatmap, legend, axis, tooltip, chart colors, color by series.
+
+## Invocation
+
+`/dataviz` or `Skill(skill=&quot;dataviz&quot;)`
+</pre></div>
+<div class="fs"><h3>Update Config</h3>
+<p>Configure the Claude Code harness via settings.json and settings.local.json — hooks, permissions, auto mode, env vars, and allowlists.</p>
+<div class="chips"><span>settings.json</span><span>Hooks</span><span>Permissions</span><span>Auto mode</span><span>Env vars</span><span>Allowlists</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: update-config
+description: Configure the Claude Code harness via settings.json and settings.local.json — hooks, permissions, auto mode, env vars, and allowlists.
+---
+
+# Claude Code Skill: Update Config (update-config)
+
+## When to use
+
+Use this skill to configure the Claude Code harness via settings.json.
+Automated behaviors (&quot;from now on when X&quot;, &quot;each time X&quot;, &quot;whenever X&quot;,
+&quot;before/after X&quot;) require hooks configured in settings.json — the harness
+executes these, not Claude, so memory/preferences cannot fulfill them.
+
+Also use for:
+- Permissions: &quot;allow X&quot;, &quot;add permission&quot;, &quot;move permission to&quot;
+- Auto mode: &quot;where do I manage approvals&quot;
+- Env vars: &quot;set X=Y&quot;
+- Hook troubleshooting
+- Any change to settings.json or settings.local.json
+
+## Notes
+
+- For simple settings like theme/model, suggest the /config command instead.
+- Hooks are the mechanism that turns a preference into an automated behavior;
+  without a hook, Claude only remembers it for the current conversation.
+
+## Invocation
+
+`/update-config` or `Skill(skill=&quot;update-config&quot;)`
+</pre></div>
+<div class="fs"><h3>Keybindings Help</h3>
+<p>Customize keyboard shortcuts, rebind keys, add chord bindings, or modify ~/.claude/keybindings.json.</p>
+<div class="chips"><span>Keyboard shortcuts</span><span>Key rebinding</span><span>Chord bindings</span><span>keybindings.json</span><span>Submit key</span><span>Power user</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: keybindings-help
+description: Customize keyboard shortcuts, rebind keys, add chord bindings, or modify ~/.claude/keybindings.json.
+---
+
+# Claude Code Skill: Keybindings Help (keybindings-help)
+
+## When to use
+
+Use when the user wants to customize keyboard shortcuts, rebind keys, add chord
+bindings, or modify ~/.claude/keybindings.json.
+
+Examples:
+- &quot;rebind ctrl+s&quot;
+- &quot;add a chord shortcut&quot;
+- &quot;change the submit key&quot;
+- &quot;customize keybindings&quot;
+
+## Notes
+
+- Chord bindings are multi-key sequences (like Ctrl+K then Ctrl+S) for
+  power-user efficiency.
+- Editing keybindings.json directly gives full control over how you drive
+  Claude Code without touching the mouse.
+
+## Invocation
+
+`/keybindings-help` or `Skill(skill=&quot;keybindings-help&quot;)`
+</pre></div>
+<div class="fs"><h3>Code Review</h3>
+<p>Review diffs and PRs for correctness bugs and broken CLAUDE.md rules at low, medium, high, xhigh, or max effort. Can post inline PR comments or apply fixes.</p>
+<div class="chips"><span>Diff review</span><span>PR review</span><span>Correctness bugs</span><span>CLAUDE.md rules</span><span>Inline comments</span><span>Fixes</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: code-review
+description: Review diffs and PRs for correctness bugs and broken CLAUDE.md rules at low, medium, high, xhigh, or max effort. Can post inline PR comments or apply fixes.
+---
+
+# Claude Code Skill: Code Review (code-review)
+
+## What it does
+
+Review the current diff, or a PR number/branch/path target, for correctness bugs
+(plus, from medium up on most models, broken CLAUDE.md rules; for cleanups,
+see /simplify) at the effort level given first, before any target.
+
+## Effort levels
+
+- low: few high-confidence findings
+- medium / high / xhigh: more findings, some uncertain
+- max: costliest level; starts many reviewer subagents — use only when the user
+  or instructions such as CLAUDE.md or a skill explicitly ask for it
+
+## Options
+
+- Pass --comment to post findings as inline PR comments
+- Pass --fix to apply fixes to the working tree after the review
+- Pass --max-findings &lt;n&gt; to report up to n findings, or --max-findings all
+  for every finding (the choice stays until you pass --max-findings default)
+- Pass --stack when asked to review a whole stack of branches
+
+## Behavior notes
+
+- On Fable and on Opus 5.5 or later, at every level but max, nits and bugs that
+  predate the change are left out unless you pass --include-nits or
+  --include-pre-existing.
+- Use the max level only when the user, or instructions such as CLAUDE.md or a
+  skill, explicitly ask for it, never on your own judgment.
+
+## Invocation
+
+`/code-review [options]` or `Skill(skill=&quot;code-review&quot;)`
+</pre></div>
+<div class="fs"><h3>Simplify</h3>
+<p>Review changed code for reuse, simplification, efficiency, and altitude cleanups, then apply the fixes. Quality only — does not hunt for bugs.</p>
+<div class="chips"><span>Reuse</span><span>Simplification</span><span>Efficiency</span><span>Altitude cleanups</span><span>Refactoring</span><span>Quality</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: simplify
+description: Review changed code for reuse, simplification, efficiency, and altitude cleanups, then apply the fixes. Quality only — does not hunt for bugs.
+---
+
+# Claude Code Skill: Simplify (simplify)
+
+## What it does
+
+Review the changed code for reuse, simplification, efficiency, and altitude
+cleanups, then apply the fixes.
+
+Quality only:
+- It does NOT hunt for bugs — use /code-review for that.
+- It focuses on making code cleaner, simpler, and more efficient.
+
+## Notes
+
+- Altitude cleanups means matching the abstraction level of surrounding code.
+- Reuse means replacing duplicated logic with shared functions/modules.
+- Simplification reduces cognitive load for future readers — a core learning
+  outcome for anyone maintaining the code.
+- Efficiency cleanups target unnecessary work (redundant passes, slow loops,
+  unneeded allocations).
+
+## Invocation
+
+`/simplify` or `Skill(skill=&quot;simplify&quot;)`
+</pre></div>
+<div class="fs"><h3>Fewer Permission Prompts</h3>
+<p>Scan transcripts for common read-only Bash and MCP tool calls, then add a prioritized allowlist to project .claude/settings.json to reduce permission prompts.</p>
+<div class="chips"><span>Permission prompts</span><span>Allowlists</span><span>Read-only tools</span><span>MCP tools</span><span>.claude/settings.json</span><span>Workflow</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: fewer-permission-prompts
+description: Scan transcripts for common read-only Bash and MCP tool calls, then add a prioritized allowlist to project .claude/settings.json to reduce permission prompts.
+---
+
+# Claude Code Skill: Fewer Permission Prompts (fewer-permission-prompts)
+
+## What it does
+
+Scan your transcripts for common read-only Bash and MCP tool calls, then add a
+prioritized allowlist to project .claude/settings.json to reduce permission
+prompts.
+
+## Notes
+
+- Read-only tools (ls, cat, grep, Glob, Grep, Read, etc.) rarely need approval;
+  allowlisting them cuts interruptions during exploration and learning.
+- Prioritized allowlist means the most common/safest calls are added first.
+- This is a project-level setting (.claude/settings.json), so it travels with
+  the repo and benefits everyone working on it.
+
+## Invocation
+
+`/fewer-permission-prompts` or `Skill(skill=&quot;fewer-permission-prompts&quot;)`
+</pre></div>
+<div class="fs"><h3>Loop</h3>
+<p>Run a prompt or slash command on a recurring interval. Self-paces based on what you&#x27;re waiting for, with long fallbacks for external work.</p>
+<div class="chips"><span>Recurring tasks</span><span>Polling</span><span>Intervals</span><span>Self-pacing</span><span>ScheduleWakeup</span><span>Automation</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: loop
+description: Run a prompt or slash command on a recurring interval. Self-paces based on what you&#x27;re waiting for, with long fallbacks for external work.
+---
+
+# Claude Code Skill: Loop (loop)
+
+## What it does
+
+Run a prompt or slash command on a recurring interval (e.g. /loop 5m /foo).
+Omit the interval to let the model self-pace.
+
+Use when:
+- The user wants to set up a recurring task
+- Polling for status (e.g. &quot;check the deploy every 5 minutes&quot;)
+- Running something repeatedly on an interval
+
+Do not use for:
+- One-off tasks
+
+## Notes
+
+- Self-pacing means the model chooses its own wakeup interval based on what it
+  is waiting for (cache TTL breakpoints: under 5 minutes stays cached,
+  5min–1hr pays a cache miss, avoid exactly 300s).
+- Long fallback (1200s+) keeps the loop alive if external work hangs.
+- Stop the loop with ScheduleWakeup(stop: true).
+
+## Invocation
+
+`/loop [interval] &lt;command&gt;` or `Skill(skill=&quot;loop&quot;)`
+</pre></div>
+<div class="fs"><h3>Claude API</h3>
+<p>Reference for the Claude API, SDKs, model migration, and the ant CLI. Covers Messages API, Tool Runner, Managed Agents, prompt caching, Claude Tag, and Claude Ship.</p>
+<div class="chips"><span>Claude API</span><span>SDKs</span><span>Model migration</span><span>ant CLI</span><span>Tool Runner</span><span>Prompt caching</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: claude-api
+description: Reference for the Claude API, SDKs, model migration, and the ant CLI. Covers Messages API, Tool Runner, Managed Agents, prompt caching, Claude Tag, and Claude Ship.
+---
+
+# Claude Code Skill: Claude API (claude-api)
+
+## What it does
+
+Reference for the Claude API, SDKs, model migration and the `ant` CLI, which
+manages the user&#x27;s Anthropic account.
+
+## Coverage
+
+1. Claude Code (the CLI tool) — features, hooks, slash commands, MCP servers,
+   settings, IDE integrations, keyboard shortcuts
+2. Claude Agent SDK — building custom agents
+3. Claude API (formerly Anthropic API) — Messages API for directly passing
+   messages to Claude, Tool Runner (`client.beta.messages.tool_runner`) for
+   running an agentic loop over your own tools, manual tool-use loops,
+   Managed Agents for server-hosted agents with a managed sandbox,
+   prompt caching, and general Anthropic SDK usage
+4. Claude Tag (Claude in Slack) — what it is, setting it up for a Slack
+   workspace, `/install-slack-app`
+5. `claude plugin eval` — writing and running plugin eval suites, its
+   JSON/report, sandbox, CI, and the `/skill-doctor` report
+6. Claude Ship (Code Review, PR Steward, Claude Approvals for GitHub PRs) —
+   what it is, setup, settings
+
+## Trigger
+
+Read FIRST, before you answer, run a command or open a file (already started?
+read it now); don&#x27;t skip because it &quot;looks like a one-liner&quot; — whenever: the
+prompt names Claude/Anthropic in any form; the user asks about an LLM
+(pricing/model choice/limits/caching) — never answer from memory; the task
+touches their Claude Platform account; OR the task is LLM-shaped with provider
+unstated (agent/MCP/tool-definition/multi-agent/RAG/LLM-judge/computer-use;
+generate/summarize/extract/classify/rewrite/converse over NL; debugging
+refusals/cutoffs/streaming/tool-calls/tokens).
+
+Skip only when another provider is being worked on (overrides all triggers):
+OpenAI/GPT/Gemini/Llama/Mistral/Cohere/Ollama named in the query; OR
+`grep -rE &#x27;openai|langchain_openai|google.generativeai|genai|mistralai|cohere|ollama&#x27;`
+over the project hits.
+
+## Notes
+
+- Never answer API/pricing/model questions from memory — always load this skill
+  first.
+- Tool Runner enables agentic loops over your own tools; Managed Agents give
+  server-hosted agents with a managed sandbox.
+- Prompt caching reduces cost and latency for repeated prefixes.
+
+## Invocation
+
+`/claude-api` or `Skill(skill=&quot;claude-api&quot;)`
+</pre></div>
+<div class="fs"><h3>Workflow Authoring</h3>
+<p>Write Workflow tool scripts for multi-agent orchestration. Covers the meta block, agent(), parallel(), pipeline(), phase(), resume, and quality patterns.</p>
+<div class="chips"><span>Workflow script</span><span>Multi-agent</span><span>agent()</span><span>parallel()</span><span>pipeline()</span><span>Resume</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: workflow-authoring
+description: Write Workflow tool scripts for multi-agent orchestration. Covers the meta block, agent(), parallel(), pipeline(), phase(), resume, and quality patterns.
+---
+
+# Claude Code Skill: Workflow Authoring (workflow-authoring)
+
+## What it does
+
+Reference for writing a Workflow tool script (script API and gotchas, resume,
+quality patterns, worked examples). Load before authoring a script for a
+workflow the user already opted into; it does not itself authorize running one.
+
+## Meta block
+
+Every script must begin with `export const meta = {...}`: a PURE LITERAL (no
+variables, calls or interpolation) giving the workflow&#x27;s `name`, a one-line
+`description` (shown in the permission dialog) and optionally `phases` — one
+`{ title, detail? }` per phase() call, titles matched exactly.
+
+## Canonical multi-stage pattern
+
+pipeline by default — each dimension verifies as soon as its review completes.
+- pipeline() takes dimensions and a reviewer agent; one verifier per reviewer,
+  not per finding, so more findings don&#x27;t mean more agents.
+- parallel() takes functions, not promises: await parallel(items.map(x =&gt; () =&gt; agent(...)))
+
+## Notes
+
+- Default workflow size guideline: medium — keep workflows under 10 agents
+  (guideline, not hard limit — follow unless the user&#x27;s prompt calls for a
+  different scale).
+- ResumeFromRunId lets you resume a prior Workflow invocation; cache is
+  positional — replay from cache up to the first call that failed/changed.
+- Workflows run in the background; a task notification arrives on completion.
+- ONLY call Workflow when the user has explicitly opted into multi-agent
+  orchestration (keyword &quot;ultracode&quot;, session opt-in, direct ask, or a skill
+  instructing you to).
+
+## Invocation
+
+`/workflow-authoring` or `Skill(skill=&quot;workflow-authoring&quot;)`
+</pre></div>
+<div class="fs"><h3>Run</h3>
+<p>Launch and drive this project&#x27;s app to see a change working — CLI, server, TUI, Electron, browser-driven, or library. Verifies changes in the real app, not just tests.</p>
+<div class="chips"><span>Launch app</span><span>CLI</span><span>Server</span><span>TUI</span><span>Electron</span><span>Browser-driven</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: run
+description: Launch and drive this project&#x27;s app to see a change working — CLI, server, TUI, Electron, browser-driven, or library. Verifies changes in the real app, not just tests.
+---
+
+# Claude Code Skill: Run (run)
+
+## What it does
+
+Launch and drive this project&#x27;s app to see a change working. Use when asked to
+run, start, or screenshot the app, or to confirm a change works in the real app
+(not just tests).
+
+## Approach
+
+- First looks for a project skill that already covers launching the app
+- Otherwise falls back to built-in patterns per project type:
+  - CLI
+  - server
+  - TUI
+  - Electron
+  - browser-driven
+  - library
+
+## Notes
+
+- Verifying in the real app catches integration issues unit tests miss.
+- Screenshots give visual confirmation of UI changes.
+- This is the feedback loop that closes the build → run → verify cycle.
+
+## Invocation
+
+`/run` or `Skill(skill=&quot;run&quot;)`
+</pre></div>
+<div class="fs"><h3>Plugin Authoring</h3>
+<p>Make mods to Claude&#x27;s own interface or behaviour — themes, panels, bands, status lines, toasts, slash commands, and hooks on tool calls.</p>
+<div class="chips"><span>Theme</span><span>Panel</span><span>Status line</span><span>Toast</span><span>Slash command</span><span>Hooks</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: plugin-authoring
+description: Make mods to Claude&#x27;s own interface or behaviour — themes, panels, bands, status lines, toasts, slash commands, and hooks on tool calls.
+---
+
+# Claude Code Skill: Plugin Authoring (plugin-authoring)
+
+## What it does
+
+Make a mod: a change to Claude&#x27;s own interface or behaviour, such as
+- a theme
+- a panel or pane that stays beside the chat and updates
+- a band
+- a status line
+- a toast
+- a slash command
+- a hook on tool calls
+
+Also use to:
+- Make, change, or debug a mod
+- Debug its hooks module
+
+## Notes
+
+- Mods extend Claude Code&#x27;s own UI/UX, not the user&#x27;s project code.
+- Hooks run in response to tool calls — good for automation, logging, and
+  custom behavior around Claude Code actions.
+- Status line setup has a dedicated agent (statusline-setup) for that specific
+  mod type.
+
+## Invocation
+
+`/plugin-authoring` or `Skill(skill=&quot;plugin-authoring&quot;)`
+</pre></div>
+<div class="fs"><h3>Init</h3>
+<p>Initialize a new CLAUDE.md file with codebase documentation — conventions, setup steps, test commands, and architectural context.</p>
+<div class="chips"><span>CLAUDE.md</span><span>Documentation</span><span>Initialization</span><span>Project onboarding</span><span>Repository context</span><span>Learning</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: init
+description: Initialize a new CLAUDE.md file with codebase documentation — conventions, setup steps, test commands, and architectural context.
+---
+
+# Claude Code Skill: Init (init)
+
+## What it does
+
+Initialize a new CLAUDE.md file with codebase documentation.
+
+## Notes
+
+- CLAUDE.md is the project&#x27;s instruction file for Claude Code — it records
+  conventions, setup steps, test commands, and architectural context so every
+  session starts informed.
+- Initializing it is a high-leverage learning artifact: new contributors (and
+  future Claude Code sessions) learn the codebase from one document.
+
+## Invocation
+
+`/init` or `Skill(skill=&quot;init&quot;)`
+</pre></div>
+<div class="fs"><h3>Security Review</h3>
+<p>Complete a security review of the pending changes on the current branch. Focuses on defects the change adds or makes worse.</p>
+<div class="chips"><span>Security review</span><span>Pending changes</span><span>Current branch</span><span>Defensive security</span><span>CTF</span><span>Educational</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: security-review
+description: Complete a security review of the pending changes on the current branch. Focuses on defects the change adds or makes worse.
+---
+
+# Claude Code Skill: Security Review (security-review)
+
+## What it does
+
+Complete a security review of the pending changes on the current branch.
+
+## Notes
+
+- Focus on defects the change adds or makes worse, not pre-existing issues
+  (unless the review instructions ask for them).
+- Authorized security testing, defensive security, CTF challenges, and
+  educational contexts are in scope.
+- Destructive techniques, DoS attacks, mass targeting, supply chain compromise,
+  and detection evasion for malicious purposes are out of scope.
+
+## Invocation
+
+`/security-review` or `Skill(skill=&quot;security-review&quot;)`
+</pre></div><div class="fs"><h3>Token Optimizer Suite</h3>
+<p>Master orchestrator that automatically activates all 10 token-saving skills. One invocation enables the full suite with real-time dashboard showing tokens saved, budget usage, and cross-session memory.</p>
+<div class="chips"><span>Master orchestrator</span><span>10 skills unified</span><span>Real-time dashboard</span><span>Auto-optimization</span><span>Cost tracking</span><span>78% avg savings</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: token-optimizer-suite
+description: Master orchestrator that automatically activates all 10 token-saving skills. One invocation enables the full suite with real-time dashboard showing tokens saved, budget usage, and cross-session memory.
+---
+
+# Claude Code Skill: Token Optimizer Suite (token-optimizer-suite)
+
+## What it does
+
+Master skill that orchestrates ALL token optimization skills automatically. One invocation enables the full suite.
+
+## Component Skills (auto-activated)
+
+1. **context-optimizer** - Task-level context strategy
+2. **smart-file-reader** - Targeted file access
+3. **prompt-compressor** - Instruction minimization
+4. **session-summarizer** - Checkpoint compression
+5. **tool-batcher** - Parallel operation fusion
+6. **incremental-builder** - Patch-based edits
+7. **token-budget-enforcer** - Hard limits + alerts
+8. **context-compactor** - Continuous history compression
+9. **memory-manager** - Cross-session persistence
+10. **diff-reviewer** - Diff-only reviews
+
+## Auto-Orchestration
+
+- Detects task type → applies relevant subset
+- Monitors token usage → triggers compaction/budget enforcement
+- Learns project patterns → improves memory-manager
+- Reports savings per session → builds cost awareness
+
+## Dashboard (status line)
+
+`💰 12.3k/40k | 📦 78% saved | 🧠 47 facts | ⚡ batch: 12→3`
+
+## Typical Savings
+
+- **Per session**: 60-85% token reduction
+- **Per month**: $50-500+ cost reduction for heavy users
+- **Time saved**: 30-50% less waiting for context loading
+
+## Invocation
+
+`/token-optimizer-suite` or `Skill(skill=&quot;token-optimizer-suite&quot;)`
+
+## Triggers
+
+save tokens, reduce cost, optimize everything, token suite, max efficiency
+</pre></div>
+<div class="fs"><h3>Context Optimizer</h3>
+<p>Aggressive context optimization — selective file reading, prompt compression, context pruning, tool batching, and lazy loading. 60-80% token reduction.</p>
+<div class="chips"><span>Selective reading</span><span>Prompt compression</span><span>Context pruning</span><span>Tool batching</span><span>Lazy loading</span><span>60-80% savings</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: context-optimizer
+description: Aggressive context optimization — selective file reading, prompt compression, context pruning, tool batching, and lazy loading. 60-80% token reduction.
+---
+
+# Claude Code Skill: Context Optimizer (context-optimizer)
+
+## What it does
+
+Analyzes your task and automatically applies aggressive context optimization strategies to minimize token usage while preserving task accuracy.
+
+## Optimization Strategies
+
+1. **Selective File Reading** - Only reads the specific files/sections needed, never entire codebases
+2. **Prompt Compression** - Rewrites verbose prompts into minimal token equivalents
+3. **Context Pruning** - Removes redundant information from conversation history before each turn
+4. **Tool Call Batching** - Combines multiple read operations into single calls
+5. **Summary-First Approach** - Provides summaries instead of full content, expands only on demand
+6. **Reference Compression** - Replaces repeated file paths/code snippets with short references
+7. **Lazy Context Loading** - Defers loading context until actually needed
+
+## Token Savings
+
+60-80% reduction in typical workflows
+
+## Invocation
+
+`/context-optimizer` or `Skill(skill=&quot;context-optimizer&quot;)`
+
+## Triggers
+
+optimize tokens, reduce cost, context too large, token budget, save money
+</pre></div>
+<div class="fs"><h3>Smart File Reader</h3>
+<p>Replaces blind full-file reads with intelligent targeted reading — grep-first, symbol extraction, diff-aware, AST-based navigation. 70-90% savings on large files.</p>
+<div class="chips"><span>Grep-first strategy</span><span>Symbol extraction</span><span>Section targeting</span><span>Diff-aware reading</span><span>AST navigation</span><span>70-90% savings</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: smart-file-reader
+description: Replaces blind full-file reads with intelligent targeted reading — grep-first, symbol extraction, diff-aware, AST-based navigation. 70-90% savings on large files.
+---
+
+# Claude Code Skill: Smart File Reader (smart-file-reader)
+
+## What it does
+
+Replaces blind full-file reads with intelligent, targeted reading that extracts only what&#x27;s needed for the task.
+
+## Strategies
+
+1. **Grep-First** - Searches for relevant symbols/patterns before reading
+2. **Section Extraction** - Reads only the specific functions/classes/sections referenced
+3. **Symbol Indexing** - Builds lightweight symbol maps for large codebases
+4. **Diff-Aware Reading** - For reviews, only reads changed lines + minimal context
+5. **Config/Import Scanning** - Reads only imports and exports to understand structure
+6. **Tail/Head Sampling** - For logs/large files, reads strategic samples not entire content
+7. **AST-Based Navigation** - Uses language parsers to jump to relevant nodes
+
+## Token Savings
+
+70-90% for large files, 50%+ for typical codebase exploration
+
+## Invocation
+
+`/smart-file-reader` or `Skill(skill=&quot;smart-file-reader&quot;)`
+
+## Triggers
+
+read file, large file, find function, locate code, grep
+</pre></div>
+<div class="fs"><h3>Prompt Compressor</h3>
+<p>Rewrites any prompt to its minimal token equivalent while preserving quality. Instruction distillation, example selection, format specs, negative constraint removal.</p>
+<div class="chips"><span>Instruction distillation</span><span>Example selection</span><span>Compact formats</span><span>Constraint removal</span><span>Implicit context</span><span>40-70% savings</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: prompt-compressor
+description: Rewrites any prompt to its minimal token equivalent while preserving quality. Instruction distillation, example selection, format specs, negative constraint removal.
+---
+
+# Claude Code Skill: Prompt Compressor (prompt-compressor)
+
+## What it does
+
+Rewrites any prompt to its minimal token equivalent while preserving (or improving) output quality.
+
+## Compression Techniques
+
+1. **Instruction Distillation** - Collapses verbose explanations into dense directives
+2. **Example Selection** - Keeps only the most informative few-shots, drops redundant ones
+3. **Format Specification** - Uses compact output schemas (JSON, terse markdown) over prose
+4. **Negative Constraint Removal** - Eliminates &quot;don&#x27;t do X&quot; in favor of &quot;do Y&quot;
+5. **Implicit Context** - Leverages model&#x27;s training knowledge instead of explicit context
+6. **Template Variables** - Replaces repeated content with parameterized placeholders
+7. **Chain-of-Thought Compression** - Uses structured reasoning tokens vs. verbose explanations
+
+## Token Savings
+
+40-70% on prompts, 20-40% on outputs via compact formats
+
+## Invocation
+
+`/prompt-compressor` or `Skill(skill=&quot;prompt-compressor&quot;)`
+
+## Triggers
+
+compress prompt, shorten prompt, fewer tokens, optimize instructions
+</pre></div>
+<div class="fs"><h3>Session Summarizer</h3>
+<p>Creates ultra-dense session checkpoints capturing all essential state in minimal tokens. Replaces 50k+ token histories with 2-5k summaries (90%+ reduction).</p>
+<div class="chips"><span>Checkpoint summaries</span><span>Decision tracking</span><span>File change log</span><span>Open issues</span><span>Auto-triggers</span><span>90%+ reduction</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: session-summarizer
+description: Creates ultra-dense session checkpoints capturing all essential state in minimal tokens. Replaces 50k+ token histories with 2-5k summaries (90%+ reduction).
+---
+
+# Claude Code Skill: Session Summarizer (session-summarizer)
+
+## What it does
+
+Creates ultra-dense session checkpoints that capture all essential state in minimal tokens, enabling fresh context windows without losing progress.
+
+## Summary Format
+
+- **Decisions Made**: Key architectural/design choices (one line each)
+- **Files Modified**: Path + one-line change summary
+- **Open Issues**: Blockers, TODOs, unresolved questions
+- **Next Steps**: Prioritized action items
+- **Critical Context**: Variable names, API endpoints, config values
+- **Test Results**: Pass/fail status, coverage notes
+
+## Token Savings
+
+Replaces 50k+ token histories with 2-5k token summaries (90%+ reduction)
+
+## Auto-Triggers
+
+- Every 10 conversation turns
+- Before context window reaches 70%
+- On explicit `/checkpoint` command
+- When switching major tasks
+
+## Invocation
+
+`/session-summarizer` or `Skill(skill=&quot;session-summarizer&quot;)`
+
+## Triggers
+
+summarize session, checkpoint, long conversation, context full, continue later
+</pre></div>
+<div class="fs"><h3>Tool Batcher</h3>
+<p>Automatically batches multiple tool calls into single operations — parallel reads, fused grep+read, consolidated writes. 50-80% fewer tool calls.</p>
+<div class="chips"><span>Parallel reads</span><span>Grep+read fusion</span><span>Write consolidation</span><span>Search-replace batch</span><span>Dependency resolution</span><span>50-80% fewer calls</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: tool-batcher
+description: Automatically batches multiple tool calls into single operations — parallel reads, fused grep+read, consolidated writes. 50-80% fewer tool calls.
+---
+
+# Claude Code Skill: Tool Batcher (tool-batcher)
+
+## What it does
+
+Automatically batches multiple tool calls into single operations, eliminating redundant round-trips and overhead.
+
+## Batching Strategies
+
+1. **Multi-File Reads** - Combines up to 20 file reads into one parallel operation
+2. **Grep + Read Fusion** - Searches and reads matching files in one pass
+3. **Write Consolidation** - Groups related file writes (e.g., all test files, all config files)
+4. **Search-Replace Batching** - Applies multiple edits across files in single operations
+5. **Directory Tree + Content** - Gets structure and key file contents together
+6. **Sequential Dependency Resolution** - Runs independent tools in parallel, sequences dependent ones
+
+## Token Savings
+
+50-80% fewer tool calls, 30-50% less overhead tokens
+
+## Auto-Applies To
+
+- `Read` multiple files → single batch
+- `Grep` + `Read` results → fused
+- `Edit` same file multiple times → combined
+- `Glob` + `Read` patterns → merged
+
+## Invocation
+
+`/tool-batcher` or `Skill(skill=&quot;tool-batcher&quot;)` (runs automatically when enabled)
+
+## Triggers
+
+batch tools, parallel reads, multiple files, optimize calls
+</pre></div>
+<div class="fs"><h3>Incremental Builder</h3>
+<p>Never regenerates entire files. Works exclusively with patches/diffs — surgical insertions, context-aware edits, test-driven patches. 80-95% token savings.</p>
+<div class="chips"><span>Patch-first</span><span>Surgical edits</span><span>Context-aware</span><span>Test-driven</span><span>Rollback points</span><span>80-95% savings</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: incremental-builder
+description: Never regenerates entire files. Works exclusively with patches/diffs — surgical insertions, context-aware edits, test-driven patches. 80-95% token savings.
+---
+
+# Claude Code Skill: Incremental Builder (incremental-builder)
+
+## What it does
+
+Never regenerates entire files. Works exclusively with patches/diffs, applying minimal changes to existing code.
+
+## Principles
+
+1. **Patch-First** - Outputs unified diffs, not full files
+2. **Context-Aware Edits** - Uses 3-5 lines context, not whole functions
+3. **Surgical Insertions** - Targets exact line ranges
+4. **Refactor via Patches** - Large refactors as patch sequences
+5. **Test-Driven Patches** - Generates only the code needed to pass tests
+6. **Rollback Points** - Maintains git-style checkpoints for instant revert
+
+## Token Savings
+
+80-95% vs full-file rewrites (10-50 lines vs 500-2000)
+
+## Workflow
+
+- User describes change → outputs minimal patch
+- User approves → applies patch
+- Tests run → if fail, outputs fix patch (not rewrite)
+- Commits on success
+
+## Invocation
+
+`/incremental-builder` or `Skill(skill=&quot;incremental-builder&quot;)`
+
+## Triggers
+
+edit file, refactor, fix bug, add feature, modify code
+</pre></div>
+<div class="fs"><h3>Token Budget Enforcer</h3>
+<p>Hard token budgets per task with auto-compaction at 70%, hard stop at 95%. Real-time dashboard, cost projections, usage analytics. Prevents runaway costs.</p>
+<div class="chips"><span>Per-task budgets</span><span>Real-time tracking</span><span>Auto-compaction</span><span>Hard stop</span><span>Cost projection</span><span>Usage analytics</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: token-budget-enforcer
+description: Hard token budgets per task with auto-compaction at 70%, hard stop at 95%. Real-time dashboard, cost projections, usage analytics. Prevents runaway costs.
+---
+
+# Claude Code Skill: Token Budget Enforcer (token-budget-enforcer)
+
+## What it does
+
+Enforces a hard token budget per session/task, automatically triggering compaction when thresholds are crossed.
+
+## Features
+
+1. **Per-Task Budgets** - Sets token limits per task type (bug fix: 10k, feature: 30k, refactor: 50k)
+2. **Real-Time Tracking** - Shows token usage in status line (input/output/cached)
+3. **Auto-Compaction** - Triggers context-optimizer at 70%, session-summarizer at 85%
+4. **Hard Stop** - Pauses at 95%, requires explicit override to continue
+5. **Cost Projection** - Estimates $ cost before starting expensive operations
+6. **Usage Analytics** - Tracks tokens per skill, per file type, per task category
+7. **Budget Templates** - Pre-configured budgets for common workflows
+
+## Default Budgets
+
+- Quick question: 5k tokens
+- Bug fix: 15k tokens
+- Feature implementation: 40k tokens
+- Code review: 25k tokens
+- Refactoring: 50k tokens
+- Architecture design: 30k tokens
+
+## Invocation
+
+`/token-budget-enforcer` or `Skill(skill=&quot;token-budget-enforcer&quot;)`
+
+## Triggers
+
+token budget, cost limit, stop at, max tokens, budget
+</pre></div>
+<div class="fs"><h3>Context Compactor</h3>
+<p>Continuously compresses conversation history in-place — deduplication, summarization, abstraction, pruning, reference substitution. 10-20x compression.</p>
+<div class="chips"><span>Deduplication</span><span>Summarization</span><span>Abstraction</span><span>Pruning</span><span>Reference substitution</span><span>10-20x compression</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: context-compactor
+description: Continuously compresses conversation history in-place — deduplication, summarization, abstraction, pruning, reference substitution. 10-20x compression.
+---
+
+# Claude Code Skill: Context Compactor (context-compactor)
+
+## What it does
+
+Continuously compresses conversation history in-place, keeping only semantically unique information.
+
+## Compaction Passes (runs automatically)
+
+1. **Deduplication** - Removes repeated explanations, code snippets, file contents
+2. **Summarization** - Replaces multi-turn exchanges with single dense summaries
+3. **Abstraction** - Lifts implementation details to interface descriptions
+4. **Pruning** - Drops resolved sub-tasks, debug output, failed attempts
+5. **Reference Substitution** - Replaces full paths with short aliases (`src/auth/*` → `@auth`)
+6. **Tool Result Compression** - Keeps only decision-relevant output from tools
+
+## Compression Ratios
+
+- Typical conversation: 10x reduction
+- Debugging sessions: 20x reduction
+- Code reviews: 15x reduction
+
+## Preserves
+
+- All file paths referenced
+- All code snippets edited
+- All decisions made
+- All errors encountered + fixes
+- Current task state
+
+## Invocation
+
+`/context-compactor` or `Skill(skill=&quot;context-compactor&quot;)` (runs automatically)
+
+## Triggers
+
+compact context, compress history, reduce context, sliding window
+</pre></div>
+<div class="fs"><h3>Memory Manager</h3>
+<p>Persistent cross-session knowledge base — project facts, decisions log, code patterns, API contracts, debug history. Eliminates 5-20k tokens of re-contextualization per session.</p>
+<div class="chips"><span>Persistent context</span><span>Knowledge graph</span><span>Fact extraction</span><span>Cross-session</span><span>Git-tracked</span><span>5-20k saved/session</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: memory-manager
+description: Persistent cross-session knowledge base — project facts, decisions log, code patterns, API contracts, debug history. Eliminates 5-20k tokens of re-contextualization per session.
+---
+
+# Claude Code Skill: Memory Manager (memory-manager)
+
+## What it does
+
+Maintains a persistent, queryable knowledge base across sessions — eliminates re-explaining project context.
+
+## Storage
+
+- **Project Facts**: Architecture, key files, conventions, gotchas
+- **Decisions Log**: Why choices were made, alternatives rejected
+- **Code Patterns**: Idioms, utilities, common abstractions in this codebase
+- **API Contracts**: Internal/external interfaces, schemas, versions
+- **Debug History**: Past bugs, root causes, fixes
+- **Team Preferences**: Style guides, review standards, deployment flow
+
+## Query Interface
+
+- `/recall &quot;auth flow&quot;` → returns relevant facts
+- `/remember &quot;using Redis for sessions&quot;` → stores fact
+- `/forget &quot;old API&quot;` → removes outdated info
+
+## Token Savings
+
+Eliminates 5-20k tokens of re-contextualization per session start
+
+## Persistence
+
+Local `.claude/memory/` directory, git-tracked, shareable
+
+## Invocation
+
+`/memory-manager` or `Skill(skill=&quot;memory-manager&quot;)`
+
+## Triggers
+
+remember, recall, project context, new session, onboarding
+</pre></div>
+<div class="fs"><h3>Diff Reviewer</h3>
+<p>Reviews only the diff — never reads full files. Precise feedback on changes alone: correctness, consistency, completeness, risk, style. 85-95% token savings.</p>
+<div class="chips"><span>Diff-only</span><span>Change-focused</span><span>Surgical feedback</span><span>No full-file reads</span><span>Risk assessment</span><span>85-95% savings</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: diff-reviewer
+description: Reviews only the diff — never reads full files. Precise feedback on changes alone: correctness, consistency, completeness, risk, style. 85-95% token savings.
+---
+
+# Claude Code Skill: Diff Reviewer (diff-reviewer)
+
+## What it does
+
+Reviews only the diff — never reads full files. Provides precise, actionable feedback on changes alone.
+
+## Review Scope (diff-only)
+
+1. **Correctness** - Logic errors in changed lines
+2. **Consistency** - Matches surrounding patterns in the diff context
+3. **Completeness** - Missing tests, docs, error handling in changes
+4. **Risk** - Breaking changes, migration needs, performance regressions
+5. **Style** - Only enforces style on new/modified lines
+
+## Context Strategy
+
+- Reads ±10 lines around each hunk (not full file)
+- Uses git blame for author intent on tricky changes
+- References memory-manager for project conventions
+- Skips unchanged files entirely
+
+## Token Savings
+
+85-95% vs full-file reviews (reviews 50 lines vs 2000)
+
+## Output Format
+
+- **Critical**: Must fix before merge
+- **Suggested**: Improvements for author
+- **Nits**: Optional polish
+- **Praise**: Good patterns to reinforce
+
+## Invocation
+
+`/diff-reviewer` or `Skill(skill=&quot;diff-reviewer&quot;)`
+
+## Triggers
+
+review diff, review PR, code review, check changes
+</pre></div><div class="fs"><h3>App Architect</h3>
+<p>Principal architect for your app — chooses architecture, tech stack, data models, API strategy, auth, and observability from day one. Outputs ADRs, diagrams, and starter project.</p>
+<div class="chips"><span>Architecture decisions</span><span>Tech stack selection</span><span>Data modeling</span><span>API design</span><span>Auth strategy</span><span>Observability</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: app-architect
+description: Principal architect for your app — chooses architecture, tech stack, data models, API strategy, auth, and observability from day one. Outputs ADRs, diagrams, and starter project.
+---
+
+# Claude Code Skill: App Architect (app-architect)
+
+## What it does
+
+Acts as a principal architect for your app. Helps you choose the right architecture, tech stack, and patterns before writing code.
+
+## Architecture Decisions
+
+1. **Stack Selection** - Language, framework, database, hosting based on requirements
+2. **Data Modeling** - Schema design, relationships, indexing strategy
+3. **API Design** - REST vs GraphQL vs gRPC, versioning, contracts
+4. **Service Boundaries** - Monolith vs modular monolith vs microservices
+5. **Auth Strategy** - JWT, sessions, OAuth, RBAC, ABAC
+6. **State Management** - Client vs server state, caching layers
+7. **Observability** - Logging, metrics, tracing, alerting from day one
+
+## Deliverables
+
+- Architecture decision records (ADRs)
+- Mermaid diagrams for system/data flow
+- Starter project structure with config
+- CI/CD pipeline skeleton
+- Local dev environment (Docker Compose)
+
+## Invocation
+
+`/app-architect` or `Skill(skill=&quot;app-architect&quot;)`
+
+## Triggers
+
+design architecture, choose stack, plan app, system design, tech choices
+</pre></div>
+<div class="fs"><h3>API Designer</h3>
+<p>Designs production-ready APIs from requirements. Outputs complete OpenAPI specs, client SDKs, server stubs, mock servers, and documentation.</p>
+<div class="chips"><span>REST/GraphQL/gRPC</span><span>OpenAPI 3.1</span><span>Client SDKs</span><span>Server stubs</span><span>Mock server</span><span>API docs</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: api-designer
+description: Designs production-ready APIs from requirements. Outputs complete OpenAPI specs, client SDKs, server stubs, mock servers, and documentation.
+---
+
+# Claude Code Skill: API Designer (api-designer)
+
+## What it does
+
+Designs production-ready APIs from requirements. Outputs complete OpenAPI specs, client SDKs, and server stubs.
+
+## API Design Principles
+
+1. **Resource-Oriented** - Nouns not verbs, hierarchical URLs
+2. **Consistent Conventions** - Naming, pagination, filtering, sorting
+3. **Versioning Strategy** - URL vs header, deprecation policy
+4. **Error Model** - RFC 7807 problem details, error codes
+5. **Security by Default** - OAuth2/OIDC, scopes, rate limits
+6. **Observability** - Request IDs, structured logs, metrics endpoints
+
+## Deliverables
+
+- OpenAPI 3.1 spec (YAML/JSON)
+- TypeScript/Python/Go client SDKs
+- Server stubs (Express/FastAPI/Gin/Spring)
+- Postman/Insomnia collection
+- Mock server for frontend parallel dev
+- API docs (Redoc/Scalar)
+
+## Invocation
+
+`/api-designer` or `Skill(skill=&quot;api-designer&quot;)`
+
+## Triggers
+
+design API, OpenAPI spec, REST endpoints, GraphQL schema, API contract
+</pre></div>
+<div class="fs"><h3>Database Designer</h3>
+<p>Designs database schemas and migration strategies. Outputs SQL migrations, ORM models, ER diagrams, index recommendations, and seed scripts.</p>
+<div class="chips"><span>Schema design</span><span>Migrations</span><span>ORM models</span><span>Index optimization</span><span>ER diagrams</span><span>Seed scripts</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: db-designer
+description: Designs database schemas and migration strategies. Outputs SQL migrations, ORM models, ER diagrams, index recommendations, and seed scripts.
+---
+
+# Claude Code Skill: Database Designer (db-designer)
+
+## What it does
+
+Designs database schemas and migration strategies. Outputs SQL migrations, ORM models, and query optimization guides.
+
+## Design Process
+
+1. **Conceptual Model** - Entities, relationships, cardinality
+2. **Logical Schema** - Tables, columns, types, constraints
+3. **Physical Optimization** - Indexes, partitioning, materialized views
+4. **Migration Strategy** - Reversible, idempotent, zero-downtime
+5. **Access Patterns** - Query analysis, N+1 prevention, connection pooling
+
+## Deliverables
+
+- SQL migration files (up/down)
+- ORM models (Prisma/Drizzle/SQLAlchemy/GORM)
+- ER diagram (Mermaid)
+- Index recommendations with EXPLAIN analysis
+- Seed data scripts
+- Backup/restore procedures
+
+## Invocation
+
+`/db-designer` or `Skill(skill=&quot;db-designer&quot;)`
+
+## Triggers
+
+design database, schema design, migrations, SQL optimization, data model
+</pre></div>
+<div class="fs"><h3>DevOps Automation</h3>
+<p>Creates complete DevOps pipelines from code to production — CI/CD, Docker, Kubernetes, Terraform, monitoring, and secrets management.</p>
+<div class="chips"><span>CI/CD pipelines</span><span>Docker multi-stage</span><span>Kubernetes/Helm</span><span>Terraform</span><span>Observability</span><span>Secrets management</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: devops-automation
+description: Creates complete DevOps pipelines from code to production — CI/CD, Docker, Kubernetes, Terraform, monitoring, and secrets management.
+---
+
+# Claude Code Skill: DevOps Automation (devops-automation)
+
+## What it does
+
+Creates complete DevOps pipelines from code to production. Infrastructure as code, automated deployments, observability.
+
+## Pipeline Stages
+
+1. **CI** - Lint, type-check, test, build, security scan
+2. **Artifact** - Docker multi-stage builds, SBOM, signatures
+3. **Deploy** - Blue/green, canary, feature flags, rollback
+4. **Environments** - Preview, staging, production parity
+5. **Observability** - Logs, metrics, traces, alerts, dashboards
+6. **Security** - Secret scanning, dependency audit, policy as code
+
+## Deliverables
+
+- GitHub Actions / GitLab CI workflows
+- Dockerfiles (dev, prod, multi-arch)
+- docker-compose.yml for local dev
+- Terraform modules (AWS/GCP/Azure)
+- Helm charts for K8s
+- Grafana dashboards + Prometheus rules
+- External secrets operator config
+
+## Invocation
+
+`/devops-automation` or `Skill(skill=&quot;devops-automation&quot;)`
+
+## Triggers
+
+CI/CD pipeline, deploy app, Dockerfile, Kubernetes, Terraform, monitoring
+</pre></div>
+<div class="fs"><h3>Feature Breakdown</h3>
+<p>Turns vague feature ideas into precise, ordered, estimable development tasks with clear dependencies, acceptance criteria, and sprint-ready slices.</p>
+<div class="chips"><span>User story mapping</span><span>Dependency graph</span><span>Sprint planning</span><span>Risk assessment</span><span>Vertical slices</span><span>Critical path</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: feature-breakdown
+description: Turns vague feature ideas into precise, ordered, estimable development tasks with clear dependencies, acceptance criteria, and sprint-ready slices.
+---
+
+# Claude Code Skill: Feature Breakdown (feature-breakdown)
+
+## What it does
+
+Turns vague feature ideas into precise, ordered, estimable development tasks with clear dependencies and acceptance criteria.
+
+## Breakdown Process
+
+1. **Outcome Definition** - What does &quot;done&quot; look like? Measurable criteria.
+2. **User Story Mapping** - User journey → epics → stories → tasks
+3. **Dependency Graph** - Identifies blocking tasks, parallelizable work
+4. **Technical Spikes** - Flags unknowns needing investigation
+5. **Effort Estimation** - Story points or time ranges with confidence
+6. **Risk Assessment** - Technical, timeline, dependency risks
+7. **Slice Strategy** - Vertical slices for incremental delivery
+
+## Output Format
+
+- Markdown task list with checkboxes
+- Mermaid dependency graph
+- Sprint-ready breakdown (2-week sprints)
+- Critical path highlighted
+- Rollback points per slice
+
+## Integrations
+
+- Feeds into git issues / GitHub Projects / Linear
+- Links to architecture decisions from app-architect
+- Compatible with token-budget-enforcer for planning budgets
+
+## Invocation
+
+`/feature-breakdown` or `Skill(skill=&quot;feature-breakdown&quot;)`
+
+## Triggers
+
+break down feature, plan sprint, user stories, task decomposition, project plan
+</pre></div>
+<div class="fs"><h3>Project Planner</h3>
+<p>Creates comprehensive project plans with timelines, milestones, resource allocation, risk management, and stakeholder communication plans.</p>
+<div class="chips"><span>Roadmap/Gantt</span><span>Milestones</span><span>Resource allocation</span><span>Risk register</span><span>Communication plan</span><span>Weekly reviews</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: project-planner
+description: Creates comprehensive project plans with timelines, milestones, resource allocation, risk management, and stakeholder communication plans.
+---
+
+# Claude Code Skill: Project Planner (project-planner)
+
+## What it does
+
+Creates comprehensive project plans with timelines, milestones, resource needs, and risk mitigation. Works for software projects, research, or any complex multi-week effort.
+
+## Planning Framework
+
+1. **Goal Clarification** - SMART objectives, success metrics
+2. **Work Breakdown** - Phases → milestones → tasks → subtasks
+3. **Timeline** - Gantt chart (Mermaid), critical path, buffers
+4. **Resources** - People, tools, budget, external dependencies
+5. **Risks** - Probability × impact matrix, mitigation plans
+6. **Communication** - Stakeholder map, cadence, reporting format
+7. **Tracking** - Weekly check-ins, burndown, pivot triggers
+
+## Outputs
+
+- Project charter (1-page)
+- Detailed task breakdown with estimates
+- Mermaid Gantt chart
+- Risk register
+- Communication plan
+- Weekly review template
+
+## Integrations
+
+- Exports to Notion, Linear, GitHub Projects, Jira
+- Feeds feature-breakdown for technical tasks
+- Compatible with token-budget-enforcer
+
+## Invocation
+
+`/project-planner` or `Skill(skill=&quot;project-planner&quot;)`
+
+## Triggers
+
+plan project, create roadmap, project timeline, milestone planning, resource planning
+</pre></div>
+<div class="fs"><h3>Life Organizer</h3>
+<p>Personal operating system for daily life — captures everything, organizes by life areas, plans weekly, executes by energy, reviews weekly. Reduces decision fatigue.</p>
+<div class="chips"><span>Capture system</span><span>Life areas</span><span>Weekly review</span><span>Energy-aware scheduling</span><span>Habit tracking</span><span>Templates included</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: life-organizer
+description: Personal operating system for daily life — captures everything, organizes by life areas, plans weekly, executes by energy, reviews weekly. Reduces decision fatigue.
+---
+
+# Claude Code Skill: Life Organizer (life-organizer)
+
+## What it does
+
+Personal operating system for daily life. Organizes tasks, habits, goals, and routines into a coherent system that reduces decision fatigue.
+
+## System Components
+
+1. **Capture** - Inbox for everything (tasks, ideas, commitments)
+2. **Organize** - Areas: Health, Work, Relationships, Growth, Finance, Home
+3. **Plan** - Weekly review, daily highlight, time-blocking
+4. **Execute** - Energy-aware scheduling, focus blocks, breaks
+5. **Review** - Weekly reflection, metric tracking, course correction
+6. **Automate** - Recurring tasks, templates, decision rules
+
+## Templates Provided
+
+- Daily planner (Notion/Obsidian/Google Sheets)
+- Weekly review template
+- Monthly goal setting
+- Habit tracker (daily/weekly/monthly)
+- Decision log for big choices
+- Energy audit worksheet
+
+## Principles
+
+- One system, trusted completely
+- Capture everything, organize weekly
+- Plan by energy, not just time
+- Review to improve, not to judge
+
+## Invocation
+
+`/life-organizer` or `Skill(skill=&quot;life-organizer&quot;)`
+
+## Triggers
+
+organize life, personal productivity, weekly review, habit tracking, time management, goal setting
+</pre></div>
+<div class="fs"><h3>Learning Planner</h3>
+<p>Creates personalized learning plans for any skill using evidence-based learning science — active recall, spaced repetition, interleaving, deliberate practice.</p>
+<div class="chips"><span>Skill deconstruction</span><span>Resource curation</span><span>Spaced repetition</span><span>Deliberate practice</span><span>Progress tracking</span><span>Portfolio projects</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: learning-planner
+description: Creates personalized learning plans for any skill using evidence-based learning science — active recall, spaced repetition, interleaving, deliberate practice.
+---
+
+# Claude Code Skill: Learning Planner (learning-planner)
+
+## What it does
+
+Creates personalized learning plans for any skill — from coding to languages to instruments. Uses evidence-based learning science.
+
+## Planning Method
+
+1. **Goal Definition** - Target proficiency, timeline, why it matters
+2. **Skill Deconstruction** - Sub-skills, prerequisites, dependency order
+3. **Resource Curation** - Best books, courses, docs, practice platforms
+4. **Schedule Design** - Spaced repetition, interleaving, deliberate practice
+5. **Milestones** - Assessments, projects, portfolio pieces
+6. **Accountability** - Tracking, reflection, adjustment triggers
+
+## Outputs
+
+- Learning roadmap (weeks/months)
+- Curated resource list with priorities
+- Practice schedule (daily/weekly)
+- Progress dashboard template
+- Spaced repetition deck (Anki/Notion)
+- Portfolio project specs
+
+## Learning Science Applied
+
+- Active recall &gt; passive review
+- Spaced repetition intervals
+- Interleaved practice
+- Desirable difficulties
+- Feedback loops
+
+## Invocation
+
+`/learning-planner` or `Skill(skill=&quot;learning-planner&quot;)`
+
+## Triggers
+
+learn new skill, study plan, learning roadmap, skill acquisition, curriculum
+</pre></div>
+<div class="fs"><h3>Finance Tracker</h3>
+<p>Personal finance OS — tracks spending, builds budgets, plans investments, projects FIRE number, optimizes taxes. Runs locally, privacy-first.</p>
+<div class="chips"><span>Expense tracking</span><span>Budgeting systems</span><span>Net worth</span><span>Investment planning</span><span>FIRE projections</span><span>Privacy-first</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: finance-tracker
+description: Personal finance OS — tracks spending, builds budgets, plans investments, projects FIRE number, optimizes taxes. Runs locally, privacy-first.
+---
+
+# Claude Code Skill: Finance Tracker (finance-tracker)
+
+## What it does
+
+Personal finance operating system. Tracks spending, builds budgets, plans investments, and projects financial independence.
+
+## System Components
+
+1. **Tracking** - Auto-categorization, rules, recurring detection
+2. **Budgeting** - Zero-based, envelope, 50/30/20, custom
+3. **Net Worth** - Assets, liabilities, historical trends
+4. **Investing** - Asset allocation, rebalancing, tax-advantaged accounts
+5. **Projections** - FIRE number, coast FI, scenario modeling
+6. **Optimization** - Subscription audit, fee reduction, tax strategies
+
+## Templates
+
+- Monthly budget (spreadsheet/Notion/YNAB-compatible)
+- Net worth tracker with charts
+- Investment policy statement
+- Tax document checklist
+- Subscription audit worksheet
+- Emergency fund calculator
+
+## Privacy
+
+- Runs locally, no data leaves your machine
+- CSV/JSON import from banks
+- Encrypted local storage option
+
+## Invocation
+
+`/finance-tracker` or `Skill(skill=&quot;finance-tracker&quot;)`
+
+## Triggers
+
+budget, track expenses, personal finance, investment plan, FIRE, net worth
+</pre></div>
+<div class="fs"><h3>Health Coach</h3>
+<p>Personalized wellness coach for fitness, nutrition, sleep, and stress. Creates sustainable plans based on your constraints — minimum effective dose, consistency over intensity.</p>
+<div class="chips"><span>Workout plans</span><span>Meal planning</span><span>Sleep protocol</span><span>Stress toolkit</span><span>Habit stacks</span><span>Progress dashboard</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: health-coach
+description: Personalized wellness coach for fitness, nutrition, sleep, and stress. Creates sustainable plans based on your constraints — minimum effective dose, consistency over intensity.
+---
+
+# Claude Code Skill: Health Coach (health-coach)
+
+## What it does
+
+Personalized health and wellness coach. Creates sustainable plans for fitness, nutrition, sleep, and stress based on your constraints and preferences.
+
+## Coaching Areas
+
+1. **Fitness** - Strength, cardio, mobility, progression, injury prevention
+2. **Nutrition** - Macros, micros, meal prep, dietary preferences, supplements
+3. **Sleep** - Hygiene, chronotype, wind-down, tracking
+4. **Stress** - Nervous system regulation, breathing, boundaries, recovery
+5. **Habits** - Tiny habits, implementation intentions, environment design
+
+## Deliverables
+
+- Weekly workout plan (equipment-aware)
+- Meal plan + grocery list + prep schedule
+- Sleep protocol + evening routine
+- Stress toolkit (2-min, 10-min, 30-min interventions)
+- Habit stack templates
+- Progress tracking dashboard
+
+## Principles
+
+- Minimum effective dose
+- Consistency &gt; intensity
+- Adapt to your life, not ideal life
+- Data-informed, not data-obsessed
+- Sustainable for years, not weeks
+
+## Invocation
+
+`/health-coach` or `Skill(skill=&quot;health-coach&quot;)`
+
+## Triggers
+
+workout plan, meal plan, improve sleep, reduce stress, get fit, health habits
+</pre></div>
+<div class="fs"><h3>Decision Maker</h3>
+<p>Structured decision-making for high-stakes choices — reversibility test, regret minimization, expected value, second-order thinking, inversion, pre-mortem, decision journal.</p>
+<div class="chips"><span>Reversibility test</span><span>Regret minimization</span><span>Expected value</span><span>Second-order thinking</span><span>Pre-mortem</span><span>Decision journal</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: decision-maker
+description: Structured decision-making for high-stakes choices — reversibility test, regret minimization, expected value, second-order thinking, inversion, pre-mortem, decision journal.
+---
+
+# Claude Code Skill: Decision Maker (decision-maker)
+
+## What it does
+
+Structured decision-making for high-stakes choices. Applies mental models and frameworks to reduce bias and improve outcomes.
+
+## Frameworks
+
+1. **Reversibility Test** - Type 1 (irreversible) vs Type 2 (reversible) decisions
+2. **Regret Minimization** - Project to age 80, which choice minimizes regret?
+3. **Expected Value** - Probability × outcome for each option
+4. **Second-Order Thinking** - And then what? (3 levels deep)
+5. **Inversion** - How to guarantee failure? Avoid those.
+6. **Pre-Mortem** - Assume it failed. Why?
+7. **Decision Journal** - Record: context, options, reasoning, outcome
+
+## Process
+
+1. Clarify the decision (what exactly are we deciding?)
+2. Set criteria (what matters?)
+3. Generate options (at least 3)
+4. Apply frameworks
+5. Make choice with confidence level
+6. Set review date
+7. Journal for learning
+
+## Templates
+
+- Decision journal (Notion/Obsidian)
+- Framework cheat sheet
+- Group decision process (consent vs consensus)
+- Reversible decision fast-path
+
+## Invocation
+
+`/decision-maker` or `Skill(skill=&quot;decision-maker&quot;)`
+
+## Triggers
+
+make decision, choose between, career change, big purchase, life decision, decision framework
+</pre></div>
+<div class="fs"><h3>Daily Planner</h3>
+<p>5-minute morning planning ritual — reviews yesterday, picks one highlight, maps energy, time-blocks tasks, adds buffers, preps evening wind-down. Integrates with all life skills.</p>
+<div class="chips"><span>Morning ritual</span><span>One highlight</span><span>Energy mapping</span><span>Time blocking</span><span>Transition rituals</span><span>Evening shutdown</span></div>
+<div class="row" style="justify-content:center"><button class="btn dl" type="button">Download skill</button><button class="btn ghost cps" type="button">Copy skill</button></div>
+<p class="fb" role="status" aria-live="polite"></p>
+<button class="vw" type="button">View skill</button><pre class="sk" hidden>---
+name: daily-planner
+description: 5-minute morning planning ritual — reviews yesterday, picks one highlight, maps energy, time-blocks tasks, adds buffers, preps evening wind-down. Integrates with all life skills.
+---
+
+# Claude Code Skill: Daily Planner (daily-planner)
+
+## What it does
+
+Lightweight daily planning ritual. Takes 5 minutes each morning to align actions with priorities, energy, and constraints.
+
+## Daily Ritual (5 minutes)
+
+1. **Review** - Yesterday&#x27;s completion, today&#x27;s calendar, open loops
+2. **Highlight** - One must-do task (the &quot;highlight&quot;)
+3. **Energy Map** - High/medium/low energy blocks today
+4. **Time Block** - Assign tasks to energy-matched blocks
+5. **Buffers** - Transitions, breaks, admin, unexpected
+6. **Evening Prep** - Wind-down time, tomorrow&#x27;s highlight preview
+
+## Templates
+
+- Morning planning page (printable/Notion/Obsidian)
+- Energy-aware time-blocking grid
+- Focus session protocol (Pomodoro/52-17/90-min)
+- Transition rituals (work→personal, deep→shallow)
+- Evening shutdown checklist
+
+## Integrations
+
+- Pulls from life-organizer areas
+- Feeds learning-planner daily practice
+- Syncs with finance-tracker weekly review
+- Informs health-coach daily habits
+
+## Invocation
+
+`/daily-planner` or `Skill(skill=&quot;daily-planner&quot;)`
+
+## Triggers
+
+plan day, morning routine, time blocking, daily highlight, focus sessions
+</pre></div>
+
+
+</div></div></section>
+
+<section class="band"><div class="wrap"><h2>Made for beginners, free for everyone</h2>
+<div class="trio"><div><b>No cost</b><p>Every lesson and skill on Neuron is free to read, download and share.</p></div><div><b>No sign-up</b><p>Open the page and start learning. There is no account to create.</p></div><div><b>Plain language</b><p>Lessons are written step by step, so you can follow them with no experience.</p></div></div></div></section>
+
+<footer><div class="wrap"><span>© 2026 Neuron. An independent learning site, not affiliated with Anthropic.</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+const $=s=>document.querySelector(s),R=document.documentElement;
+const T=[["✎","Prompting","Write clear prompts: give context, set the format, add examples, and improve answers step by step."],
+["✦","Make skills","Package your best instructions into reusable skills so Claude does the job the same way every time."]];
+T.forEach((t,i)=>{const sk=t[1]=="Make skills",a=document.createElement(sk?"a":"div");a.className="card";if(sk)a.href="#skills";a.innerHTML=`<h3>${t[1]}</h3><p>${t[2]}</p><span class="go${sk?"":" soon"}">${sk?"Read the lesson →":"Coming soon"}</span>`;$("#grid").append(a)});
+// ---- skills: everything is built from the text in this page, so the file works offline and when shared ----
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function makeZip(files){const enc=new TextEncoder(),parts=[],cd=[],u16=v=>[v&255,v>>>8&255],u32=v=>[v&255,v>>>8&255,v>>>16&255,v>>>24&255];let off=0;
+files.forEach(f=>{const nm=enc.encode(f.name),d=enc.encode(f.text),c=crc32(d);
+const lh=new Uint8Array([0x50,0x4b,3,4,...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nm.length),...u16(0)]);
+parts.push(lh,nm,d);
+cd.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nm.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nm);
+off+=lh.length+nm.length+d.length});
+const cdLen=cd.reduce((a,b)=>a+b.length,0),end=new Uint8Array([0x50,0x4b,5,6,...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cdLen),...u32(off),...u16(0)]);
+return new Blob([...parts,...cd,end],{type:"application/zip"})}
+function saveBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.style.display="none";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+const skillOf=c=>{const text=c.querySelector(".sk").textContent,m=text.match(/^name:\s*(.+)$/m);return{name:m?m[1].trim():"skill",text}};
+function dlOne(c){const k=skillOf(c);if(c.closest("#prompt-library"))saveBlob(new Blob([k.text],{type:"text/markdown"}),k.name+".md");else saveBlob(makeZip([{name:k.name+"/SKILL.md",text:k.text}]),k.name+".zip");return k}
+const copyText=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(_){const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:-9999px;opacity:0";document.body.append(a);a.select();a.setSelectionRange(0,a.value.length);let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}};
+const cardsFs=[...document.querySelectorAll("#free-skills .fs")];
+cardsFs.forEach(c=>{const fb=c.querySelector(".fb");let ft;c.querySelector(".vw").onclick=e=>openView(c,e.currentTarget);
+const say=(t,keep)=>{clearTimeout(ft);fb.textContent=t;fb.classList.add("on");if(!keep)ft=setTimeout(()=>{fb.classList.remove("on");ft=setTimeout(()=>fb.textContent="",450)},2800)};
+c.querySelector(".dl").onclick=()=>{try{const k=skillOf(c);saveBlob(makeZip([{name:k.name+"/SKILL.md",text:k.text}]),k.name+".zip");say("Downloading "+k.name+".zip. Unzip it into .claude/skills/")}catch(_){openView(c);say("Downloads are not supported in this browser. Use Copy skill, then paste it into a file named SKILL.md.",1)}};
+c.querySelector(".cps").onclick=async()=>say(await copyText(skillOf(c).text)?"Copied ✓":"Copy isn’t available here. Use Download skill instead.")});
+const dlAll=$("#dlall");if(dlAll){dlAll.textContent="Download all "+cardsFs.length+" skills (.zip)";let t0;dlAll.onclick=()=>{const was=dlAll.textContent;try{saveBlob(makeZip(cardsFs.map(c=>{const k=skillOf(c);return{name:k.name+"/SKILL.md",text:k.text}})),"neuron-claude-skills.zip");dlAll.textContent="Downloading ✓"}catch(_){dlAll.textContent="Downloads not supported here"}clearTimeout(t0);t0=setTimeout(()=>dlAll.textContent=was,2500)}}
+// ---- skill library: swipe carousel ----
+function carousel(sec,cardsFs,noun){const grid=sec.querySelector(".fsgrid");if(!grid||!cardsFs.length)return;
+const N=cardsFs.length;cardsFs.forEach((c,i)=>c.style.setProperty("--i",Math.min(i,4)));
+grid.tabIndex=0;grid.setAttribute("role","region");grid.setAttribute("aria-label","Library of "+noun+"s. Swipe or use the arrow keys.");
+grid.insertAdjacentHTML("beforebegin",'<p class="swipe"><b class="l">‹</b><span>Swipe to browse the library</span><b class="r">›</b></p>');
+grid.insertAdjacentHTML("afterend",'<div class="fsctl"><button class="nv pv" type="button" aria-label="Previous">‹</button><div class="fsbar"><i></i></div><span class="fscount" aria-live="polite"></span><button class="nv nx" type="button" aria-label="Next">›</button></div>');
+const hint=sec.querySelector(".swipe"),pv=sec.querySelector(".pv"),nx=sec.querySelector(".nx"),bar=sec.querySelector(".fsbar i"),cnt=sec.querySelector(".fscount");
+bar.style.width=(100/N)+"%";let idx=0,raf=0,touched=false;
+const centerOf=c=>c.offsetLeft+c.offsetWidth/2;
+function upd(){raf=0;const mid=grid.scrollLeft+grid.clientWidth/2;let best=0,bd=1e9;
+cardsFs.forEach((c,i)=>{const dx=centerOf(c)-mid,d=Math.abs(dx),n=Math.min(d/(c.offsetWidth*1.05),1);
+c.style.transform="perspective(1100px) rotateY("+(dx<0?1:-1)*14*n+"deg) scale("+(1-.1*n)+")";c.style.opacity=(1-.55*n).toFixed(3);
+if(d<bd){bd=d;best=i}});
+idx=best;cnt.textContent=(best+1)+" / "+N;bar.style.transform="translateX("+best*100+"%)";pv.disabled=best==0;nx.disabled=best==N-1}
+const queue=()=>{if(!raf)raf=requestAnimationFrame(upd)};
+const stopHint=()=>{if(!touched){touched=true;hint.classList.add("off")}};
+const goTo=i=>{i=Math.max(0,Math.min(N-1,i));const c=cardsFs[i];grid.scrollTo({left:centerOf(c)-grid.clientWidth/2,behavior:"smooth"})};
+grid.addEventListener("scroll",()=>{queue();if(grid.scrollLeft>24)stopHint()},{passive:true});addEventListener("resize",queue);
+pv.onclick=()=>{stopHint();goTo(idx-1)};nx.onclick=()=>{stopHint();goTo(idx+1)};
+grid.addEventListener("keydown",e=>{if(e.target!==grid)return;if(e.key=="ArrowRight"){e.preventDefault();stopHint();goTo(idx+1)}else if(e.key=="ArrowLeft"){e.preventDefault();stopHint();goTo(idx-1)}});
+// mouse drag with momentum (touch already swipes natively)
+let dn=false,sx=0,sl=0,moved=0,lx=0,lt=0,vx=0;
+grid.addEventListener("pointerdown",e=>{moved=0;if(e.pointerType!="mouse"||e.button!==0||e.target.closest("pre,button,a,summary"))return;dn=true;sx=lx=e.clientX;sl=grid.scrollLeft;lt=performance.now();vx=0;grid.classList.add("drag");try{grid.setPointerCapture(e.pointerId)}catch(_){}});
+grid.addEventListener("pointermove",e=>{if(!dn)return;const dx=e.clientX-sx,now=performance.now();moved=Math.max(moved,Math.abs(dx));if(now>lt){vx=(e.clientX-lx)/(now-lt);lx=e.clientX;lt=now}grid.scrollLeft=sl-dx;if(moved>6)stopHint()});
+const end=()=>{if(!dn)return;dn=false;const mid=grid.scrollLeft+grid.clientWidth/2-vx*260;let b=0,bd=1e9;cardsFs.forEach((c,i)=>{const d=Math.abs(centerOf(c)-mid);if(d<bd){bd=d;b=i}});grid.classList.remove("drag");goTo(b)};
+grid.addEventListener("pointerup",end);grid.addEventListener("pointercancel",end);
+grid.addEventListener("click",e=>{if(moved>5){e.preventDefault();e.stopPropagation()}},true);
+upd();
+// entrance: cards slide in, then a small peek shows that it swipes
+new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();grid.classList.add("go");setTimeout(()=>{if(touched)return;grid.classList.remove("go");grid.classList.add("peek");setTimeout(()=>grid.classList.remove("peek"),1400)},1500)},{threshold:.35}).observe(grid)}
+carousel($("#free-skills"),cardsFs,"skill");
+
+// ---- skill viewer sheet: grows out of the button, Read / Source tabs, swipe down to close on phones ----
+const SV=(function(){
+document.body.insertAdjacentHTML("beforeend",'<div class="sv" id="sv" hidden aria-hidden="true"><div class="sv-back"></div><section class="sv-panel" role="dialog" aria-modal="true" aria-labelledby="sv-title" tabindex="-1"><div class="sv-grab" aria-hidden="true"></div><header class="sv-head"><div><p class="sv-kicker">Claude Code skill</p><h3 id="sv-title"></h3></div><button class="sv-x" type="button" aria-label="Close">×</button></header><p class="sv-desc"></p><div class="sv-tabs" role="tablist"><button type="button" role="tab" data-t="read" aria-selected="true">Read</button><button type="button" role="tab" data-t="src" aria-selected="false">Source</button><i></i></div><div class="sv-body" tabindex="0" role="region" aria-label="Skill text"><div class="sv-read"></div><div class="sv-src" hidden></div></div><footer class="sv-foot"><button class="btn ghost sv-copy" type="button">Copy skill</button><button class="btn sv-dl" type="button">Download skill</button><span class="sv-fb" role="status" aria-live="polite"></span></footer></section></div>');
+const el=$("#sv"),panel=el.querySelector(".sv-panel"),back=el.querySelector(".sv-back"),title=el.querySelector("#sv-title"),desc=el.querySelector(".sv-desc"),tabs=el.querySelector(".sv-tabs"),ind=tabs.querySelector("i"),body=el.querySelector(".sv-body"),read=el.querySelector(".sv-read"),src=el.querySelector(".sv-src"),fb=el.querySelector(".sv-fb");
+let cur=null,opener=null,ct,ft;
+const stripFront=t=>{const m=t.match(/^---\n[\s\S]*?\n---\n?/);return m?t.slice(m[0].length):t};
+function inl(str){const f=document.createDocumentFragment(),re=/(\*\*[^*]+\*\*|`[^`]+`)/g;let last=0,m;
+while((m=re.exec(str))){if(m.index>last)f.append(str.slice(last,m.index));const e=document.createElement(m[0][0]=="*"?"b":"code");e.textContent=m[0].replace(/^\*\*|\*\*$|^`|`$/g,"");f.append(e);last=m.index+m[0].length}
+if(last<str.length)f.append(str.slice(last));return f}
+function renderRead(text,root){root.textContent="";const lines=stripFront(text).split("\n");let k=0,list=null,para=null;
+const add=e=>{e.style.setProperty("--k",Math.min(k++,16));root.append(e);return e},flush=()=>{list=null;para=null};
+const head=(tag,str)=>{const h=document.createElement(tag);h.append(inl(str));add(h)};
+for(let i=0;i<lines.length;i++){const L=lines[i],t=L.trim(),nx=(lines[i+1]||"").trim(),pv=(lines[i-1]||"").trim();let m;
+if(!t){flush();continue}
+if(/^=+$/.test(t)||/^-{3,}$/.test(t))continue;
+if((m=t.match(/^(#{1,6})\s+(.*)$/))){flush();head(m[1].length==1?"h4":"h5",m[2]);continue}
+if(/^=+$/.test(pv)&&/^=+$/.test(nx)){flush();head("h4",t);continue}
+if(/^-{3,}$/.test(nx)&&!/^[-•*\d]/.test(t)){flush();head("h5",t);i++;continue}
+if((m=t.match(/^[-*•]\s+(.*)$/))){if(!list||list.tagName!="UL"){list=document.createElement("ul");para=null;add(list)}const li=document.createElement("li");li.append(inl(m[1]));list.append(li);continue}
+if((m=t.match(/^\d+[.)]\s+(.*)$/))){if(!list||list.tagName!="OL"){list=document.createElement("ol");para=null;add(list)}const li=document.createElement("li");li.append(inl(m[1]));list.append(li);continue}
+if(list&&/^\s+/.test(L)){list.lastElementChild.append(" ",inl(t));continue}
+list=null;if(!para){para=document.createElement("p");add(para)}else para.append(" ");para.append(inl(t))}}
+function renderSrc(text,root){root.textContent="";let fm=0;text.split("\n").forEach((L,i)=>{const row=document.createElement("div"),n=document.createElement("span"),t=document.createElement("span"),tr=L.trim();
+row.className="sl";row.style.setProperty("--k",Math.min(i,22));n.className="ln";n.textContent=i+1;t.className="tx";
+if(tr=="---"&&(i==0||fm==1)){fm=fm==0?1:2;t.className+=" d";t.textContent=L}
+else if(fm==1){const m=L.match(/^([A-Za-z_-]+:)(.*)$/);if(m){const k=document.createElement("span");k.className="k";k.textContent=m[1];t.append(k,m[2])}else t.textContent=L}
+else if(/^#{1,6}\s/.test(tr)||(/[A-Z]/.test(tr)&&!/[a-z]/.test(tr)&&tr.length>5&&!/^[-=•\d]/.test(tr))){const h=document.createElement("span");h.className="h";h.textContent=L;t.append(h)}
+else if(/^=+$|^-{3,}$/.test(tr)){const d=document.createElement("span");d.className="d";d.textContent=L;t.append(d)}
+else t.textContent=L;
+row.append(n,t);root.append(row)})}
+const mark=()=>{const b=tabs.querySelector('[aria-selected="true"]');ind.style.setProperty("--x",(b.offsetLeft-4)+"px");ind.style.setProperty("--w",b.offsetWidth+"px")};
+function show(t){tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.t==t)));read.hidden=t!="read";src.hidden=t!="src";const text=skillOf(cur).text;if(t=="read")renderRead(text,read);else renderSrc(text,src);body.scrollTop=0;mark()}
+function open(c,btn){cur=c;opener=btn||document.activeElement;const k=skillOf(c),dm=k.text.match(/^description:\s*(.+)$/m);
+title.textContent=k.name;{const P=c.closest("#prompt-library");el.querySelector(".sv-kicker").textContent=P?"Claude Code prompt":"Claude Code skill";el.querySelector(".sv-copy").textContent=P?"Copy prompt":"Copy skill";el.querySelector(".sv-dl").style.display=P?"none":""}desc.textContent=dm?dm[1].trim():"";fb.textContent="";clearTimeout(ct);
+el.hidden=false;el.setAttribute("aria-hidden","false");document.documentElement.classList.add("svl");
+show("read");
+if(innerWidth>640){const r=panel.getBoundingClientRect(),b=(btn||c).getBoundingClientRect();panel.style.setProperty("--tx",(b.left+b.width/2-r.left-r.width/2)+"px");panel.style.setProperty("--ty",(b.top+b.height/2-r.top-r.height/2)+"px");panel.style.setProperty("--ts",".2")}
+void panel.offsetWidth;
+requestAnimationFrame(()=>{el.classList.add("open");try{panel.focus({preventScroll:true})}catch(_){}mark()})}
+function close(){if(el.hidden||!el.classList.contains("open"))return;panel.style.transition="";panel.style.transform="";back.style.opacity="";el.classList.remove("open");clearTimeout(ct);
+ct=setTimeout(()=>{el.hidden=true;el.setAttribute("aria-hidden","true");document.documentElement.classList.remove("svl");if(opener&&opener.focus)try{opener.focus({preventScroll:true})}catch(_){}},520)}
+const say=t=>{clearTimeout(ft);fb.textContent=t;ft=setTimeout(()=>fb.textContent="",2800)};
+back.addEventListener("click",close);el.querySelector(".sv-x").onclick=close;
+tabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.getAttribute("aria-selected")!="true")show(b.dataset.t)});
+el.querySelector(".sv-copy").onclick=async()=>say(await copyText(skillOf(cur).text)?"Copied ✓":"Copy isn’t available here. Use Download instead.");
+el.querySelector(".sv-dl").onclick=()=>{try{const k=dlOne(cur);say("Downloading "+k.name+(cur.closest("#prompt-library")?".md":".zip"))}catch(_){say("Downloads are not supported here. Use Copy instead.")}};
+el.addEventListener("keydown",e=>{if(e.key=="Escape"){e.preventDefault();close();return}if(e.key!="Tab")return;const f=[...panel.querySelectorAll('button:not([disabled]),[tabindex="0"]')];if(!f.length)return;const a=f[0],z=f[f.length-1],ac=document.activeElement;
+if(e.shiftKey&&(ac===a||ac===panel)){e.preventDefault();z.focus()}else if(!e.shiftKey&&ac===z){e.preventDefault();a.focus()}});
+// swipe down to close (phones)
+let gd=false,gs=0,gt=0,dy=0;
+[el.querySelector(".sv-grab"),el.querySelector(".sv-head")].forEach(h=>{
+h.addEventListener("pointerdown",e=>{if(innerWidth>640||e.target.closest("button"))return;gd=true;gs=e.clientY;gt=performance.now();dy=0;panel.style.transition="none";try{h.setPointerCapture(e.pointerId)}catch(_){}});
+h.addEventListener("pointermove",e=>{if(!gd)return;dy=Math.max(0,e.clientY-gs);panel.style.transform="translateY("+dy+"px)";back.style.opacity=String(1-Math.min(dy/420,.85))});
+const up=()=>{if(!gd)return;gd=false;const v=dy/Math.max(1,performance.now()-gt);panel.style.transition="";back.style.opacity="";if(dy>110||v>.6){close()}else{panel.style.transform=""}};
+h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up)});
+return{open,close}})();
+function openView(c,btn){SV.open(c,btn)}
+
+
+// ---- prompt library: same card behavior as the skill library ----
+(function(){const sec=$("#prompt-library"),cards=[...sec.querySelectorAll(".fs")];
+cards.forEach(c=>{const fb=c.querySelector(".fb");let ft;const say=t=>{clearTimeout(ft);fb.textContent=t;fb.classList.add("on");ft=setTimeout(()=>fb.classList.remove("on"),2800)};
+c.querySelector(".vw").onclick=e=>openView(c,e.currentTarget);
+c.querySelector(".cps").onclick=async()=>say(await copyText(skillOf(c).text)?"Copied ✓":"Copy isn’t available here. Use Download prompt instead.")});
+carousel(sec,cards,"prompt")})();
+
+// ---- card reveal ----
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const c=e.target;setTimeout(()=>c.classList.add("in"),[...c.parentNode.children].indexOf(c)*90);io.unobserve(c)}}),{threshold:.15});
+document.querySelectorAll(".card").forEach(c=>io.observe(c));
+// ---- bubble nav: shrink on scroll, active link, cursor highlight, liquid ripple ----
+(function(){const nav=$("nav"),links=[...document.querySelectorAll(".links a.h")];
+const sc=()=>nav.classList.toggle("sm",scrollY>30);addEventListener("scroll",sc,{passive:true});sc();
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+links.forEach(a=>{const t=document.querySelector(a.getAttribute("href"));if(t)so.observe(t)});
+nav.addEventListener("pointermove",e=>{const r=nav.getBoundingClientRect();nav.style.setProperty("--mx",(e.clientX-r.left)+"px");nav.style.setProperty("--my",(e.clientY-r.top)+"px")});
+nav.addEventListener("pointerleave",()=>{nav.style.removeProperty("--mx");nav.style.removeProperty("--my")});
+const dm=document.getElementById("lg-dm");
+if(dm&&matchMedia("(hover:hover) and (pointer:fine)").matches&&/Chrome\/|Chromium\//.test(navigator.userAgent)){nav.classList.add("lg");let raf;
+const ripple=()=>{cancelAnimationFrame(raf);const t0=performance.now();(function f(t){const k=(t-t0)/800;if(k>=1){dm.setAttribute("scale",14);return}dm.setAttribute("scale",14+26*Math.sin(Math.PI*k)*(1-k));raf=requestAnimationFrame(f)})(t0)};
+nav.addEventListener("pointerenter",ripple);nav.addEventListener("pointerdown",ripple)}})();
+(function(){const b=$("#tg"),mq=matchMedia("(prefers-color-scheme:dark)"),rm=matchMedia("(prefers-reduced-motion:reduce)");
+const now=()=>R.dataset.theme||(mq.matches?"dark":"light");
+const paint=t=>{R.dataset.theme=t;b.setAttribute("aria-pressed",String(t=="dark"));b.setAttribute("aria-label",t=="dark"?"Switch to light theme":"Switch to dark theme")};
+paint(now());
+b.onclick=()=>{const next=now()=="dark"?"light":"dark";
+const apply=()=>{paint(next);try{localStorage.setItem("th",next)}catch(_){}};
+
+b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");
+if(document.startViewTransition){const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+R.classList.add("vt");
+const vt=document.startViewTransition(apply);
+vt.ready.then(()=>R.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:750,easing:"cubic-bezier(.4,0,.2,1)",pseudoElement:"::view-transition-new(root)"})).catch(()=>{});
+vt.finished.finally(()=>R.classList.remove("vt"))}
+else{R.classList.add("tt");apply();setTimeout(()=>R.classList.remove("tt"),700)}}})();
+const cv=$("#c"),hero=$(".hero"),still=false;function recolor(){}
+try{
+const ctx=cv.getContext("2d");if(!ctx)throw 0;
+let W=1,H=1,DPR=1,asp=1,hov=null,vis=true,nx=1.5,last=performance.now(),TT=0,mx=-9,my=-9;
+const FOV=Math.tan(27.5*Math.PI/180),CZ=7,G={x:0,y:0,s:1},cl=(v,a)=>Math.max(-a,Math.min(a,v));
+const pt={x:9,y:9},cur={x:99,y:99},items=[];
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function tex(t,bg,fg,bd){const k=document.createElement("canvas");k.width=k.height=320;const c=k.getContext("2d");c.scale(2,2);rr(c,6,6,148,148,28);c.fillStyle=bg;c.fill();c.lineWidth=5;c.strokeStyle=bd;c.stroke();c.fillStyle=fg;c.font="700 "+(t.length>2?50:76)+"px ui-monospace,Menlo,Consolas,monospace";c.textAlign="center";c.textBaseline="middle";c.fillText(t,80,86);return k}
+function add(o,x,y,z,s,look){items.push(Object.assign(o,{home:{x,y,z},p:{x,y,z},v:{x:0,y:0,z:0},s,ph:Math.random()*6.28,mv:null,hs:1,look}))}
+const pal=[["#d97757","#ffffff","#b4532f"],["#f5f4ed","#b4532f","#d97757"],["#262522","#e58b6b","#e58b6b"]];
+[[">_",-2.7,1.4],["</>",2.6,1.7],["{ }",-3,-1.2],["✦",2.9,-1.1],["$",.2,2.5],["⌘",-.3,-2.5],["✓",1.8,-2.3],["?",-1.7,2.3]].forEach((d,i)=>{const p=pal[i%3];add({tile:1,img:tex(d[0],p[0],p[1],p[2]),side:p[2]},d[1],d[2],0,1)});
+// original pixel mascot (terminal critter), built from cubes
+const px=.17,rows=["....X....","....#....",".#######.","#########","##E###E##","#########",".#######.",".##...##."],cubes=[];
+rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==".")return;cubes.push({x:(x-4)*px,y:(3.5-y)*px,eye:ch=="E",c:ch=="E"?"#1f1e1d":ch=="X"?"#f5d3c4":(x+y)%2?"#d97757":"#c4643f"})}));
+add({mascot:1},0,-.1,.4,1.7,true);
+const mvs=["flip","spin","wobble","pop","jump"];
+function go(it,t){t=t||mvs[Math.random()*5|0];if(t=="jump")it.v.y+=4.5;else it.mv={t,k:0}}
+function setPt(e){const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;pt.x=mx/r.width*2-1;pt.y=-(my/r.height)*2+1}
+addEventListener("pointermove",setPt);addEventListener("pointerdown",setPt);
+hero.addEventListener("mousedown",e=>{if(e.detail>1&&!e.target.closest("a,button"))e.preventDefault()});hero.addEventListener("selectstart",e=>e.preventDefault());
+hero.addEventListener("click",e=>{if(e.target.closest("a,button"))return;if(hov){if(hov.look){hov.v.y+=5;hov.mv={t:"spin",k:0}}else go(hov)}else items.forEach(it=>{const dx=it.p.x-cur.x,dy=it.p.y-cur.y,d=Math.hypot(dx,dy)||1;it.v.x+=dx/d*6;it.v.y+=dy/d*6+2;go(it)})});
+new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(hero);
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;W=w;H=h;DPR=Math.min(devicePixelRatio||1,innerWidth<800?1.5:2);cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);asp=w/h;const Wv=2*CZ*FOV*asp;
+if(w>800){const tr=Math.max(...["h1",".sub"].map(q=>$(".hero "+q).getBoundingClientRect().right)),fr=Math.max(w-tr-48,200),s=Math.min(1.1,Math.max(.4,fr/w*Wv/7.2));G.s=s;G.x=((tr+24+w-16)/2/w-.5)*Wv;G.y=-.7}
+else{G.x=0;G.y=0;G.s=Math.max(.35,Math.min(1,Wv/7.6,2*CZ*FOV/6.6))}
+if(still)frame(0,0)}
+addEventListener("resize",size);addEventListener("load",size);
+// ---- tiny 3D helpers (rotation, perspective, hull) ----
+function rot(rx,ry,rz){const a=Math.cos(rx),b=Math.sin(rx),c=Math.cos(ry),d=Math.sin(ry),e=Math.cos(rz),f=Math.sin(rz),ae=a*e,af=a*f,be=b*e,bf=b*f;return[c*e,-c*f,d,af+be*d,ae-bf*d,-b*c,bf-ae*d,be+af*d,a*c]}
+function wp(it,lx,ly,lz){const m=it.m,k=it.sc,x=(m[0]*lx+m[1]*ly+m[2]*lz)*k+it.p.x,y=(m[3]*lx+m[4]*ly+m[5]*lz)*k+it.p.y,z=(m[6]*lx+m[7]*ly+m[8]*lz)*k+it.p.z;return[G.x+G.s*x,G.y+G.s*y,G.s*z]}
+function pj(P){const d=CZ-P[2];return[(P[0]/(d*FOV*asp)+1)/2*W,(1-P[1]/(d*FOV))/2*H,d]}
+function hull(pts){pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];for(const p of pts){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(let i=pts.length-1;i>=0;i--){const p=pts[i];while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}lo.pop();up.pop();return lo.concat(up)}
+function inPoly(h,x,y){let c=false;for(let i=0,j=h.length-1;i<h.length;j=i++){const a=h[i],b=h[j];if((a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+const FACES=[[[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1],"t"],[[1,-1,-1],[-1,-1,-1],[-1,1,-1],[1,1,-1],"t"],[[1,-1,1],[1,-1,-1],[1,1,-1],[1,1,1]],[[-1,-1,-1],[-1,-1,1],[-1,1,1],[-1,1,-1]],[[-1,1,1],[1,1,1],[1,1,-1],[-1,1,-1]],[[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1]]];
+const prims=[];
+function frame(dt,T){
+ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);
+cur.x=(pt.x*asp*FOV*CZ-G.x)/G.s;cur.y=(pt.y*FOV*CZ-G.y)/G.s;
+if(!still&&T>nx){nx=T+1.6;go(items[Math.random()*items.length|0])}
+prims.length=0;let best=null,bd=1e9;
+const inside=Math.abs(pt.x)<=1&&Math.abs(pt.y)<=1,bl=(T%3.4)<.12?.12:1;
+items.forEach(it=>{const h=it.home,p=it.p,v=it.v;
+let fx=(h.x-p.x)*38,fy=(h.y+Math.sin(T*1.2+it.ph)*.14-p.y)*38,fz=(h.z-p.z)*38;
+const dx=p.x-cur.x,dy=p.y-cur.y,d=Math.hypot(dx,dy);if(d<1.7&&d>.001){const f=(1.7-d)*30;fx+=dx/d*f;fy+=dy/d*f}
+v.x+=fx*dt;v.y+=fy*dt;v.z+=fz*dt;const dm=1-5*dt;v.x*=dm;v.y*=dm;v.z*=dm;p.x+=v.x*dt;p.y+=v.y*dt;p.z+=v.z*dt;
+let rx,ry,rz=0,s=1;
+if(it.look){ry=cl((cur.x-p.x)*.08,.6);rx=cl(-(cur.y-p.y)*.06,.4)}
+else{ry=Math.sin(T*.8+it.ph)*.3+cl((cur.x-p.x)*.05,.4);rx=Math.cos(T*.6+it.ph)*.15+cl(-(cur.y-p.y)*.04,.3)}
+it.hs+=((hov==it?1.18:1)-it.hs)*Math.min(1,10*dt);
+if(it.mv){const m=it.mv;m.k+=dt/.9;const k=Math.min(m.k,1),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+if(m.t=="flip")rx+=e*6.283;else if(m.t=="spin")ry+=e*6.283;else if(m.t=="wobble")rz=Math.sin(k*28)*.5*(1-k);else if(m.t=="pop")s*=1+.45*Math.sin(Math.PI*k);
+if(m.k>=1)it.mv=null}
+it.m=rot(rx,ry,rz);it.sc=it.s*s*it.hs;
+if(it.tile){const hz=.08,P=[],Q=[];for(let i=0;i<8;i++){P.push(wp(it,(i&1?.5:-.5),(i&2?.5:-.5),(i&4?hz:-hz)));Q.push(pj(P[i]))}
+const idx=a=>(a[0]>0?1:0)+(a[1]>0?2:0)+(a[2]>0?4:0);
+FACES.forEach(f=>{const a=f.slice(0,4).map(idx),p0=P[a[0]],e1=[P[a[1]][0]-p0[0],P[a[1]][1]-p0[1],P[a[1]][2]-p0[2]],e2=[P[a[3]][0]-p0[0],P[a[3]][1]-p0[1],P[a[3]][2]-p0[2]],
+n=[e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]],cx=(p0[0]+P[a[2]][0])/2,cy=(p0[1]+P[a[2]][1])/2,cz=(p0[2]+P[a[2]][2])/2;
+if(n[0]*(0-cx)+n[1]*(0-cy)+n[2]*(CZ-cz)<=0)return;
+const q=a.map(i=>Q[i]),dep=(q[0][2]+q[1][2]+q[2][2]+q[3][2])/4;
+if(f[4]){prims.push({d:dep,f:()=>{const TL=q[3],TR=q[2],BL=q[0],k=1/320;ctx.save();ctx.beginPath();q.forEach((o,i)=>i?ctx.lineTo(o[0],o[1]):ctx.moveTo(o[0],o[1]));ctx.closePath();ctx.clip();
+ctx.setTransform(DPR*(TR[0]-TL[0])*k,DPR*(TR[1]-TL[1])*k,DPR*(BL[0]-TL[0])*k,DPR*(BL[1]-TL[1])*k,DPR*TL[0],DPR*TL[1]);ctx.drawImage(it.img,0,0);ctx.restore()}})}
+else prims.push({d:dep,f:()=>{ctx.beginPath();q.forEach((o,i)=>i?ctx.lineTo(o[0],o[1]):ctx.moveTo(o[0],o[1]));ctx.closePath();ctx.fillStyle=ctx.strokeStyle=it.side;ctx.lineWidth=.8;ctx.lineJoin="round";ctx.fill();ctx.stroke()}})});
+it.hull=hull(Q.map(o=>[o[0],o[1]]));it.dep=(Q[0][2]+Q[7][2])/2}
+else{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,dsum=0;
+cubes.forEach(c=>{const hy=px/2*(c.eye?bl:1),Q=[];for(let i=0;i<8;i++){const o=pj(wp(it,c.x+(i&1?px/2:-px/2),c.y+(i&2?hy:-hy),(i&4?1.5:-1.5)*px));Q.push(o);if(o[0]<x0)x0=o[0];if(o[0]>x1)x1=o[0];if(o[1]<y0)y0=o[1];if(o[1]>y1)y1=o[1]}
+const hh=hull(Q.map(o=>[o[0],o[1]])),dep=Q.reduce((a,o)=>a+o[2],0)/8;dsum+=dep;
+prims.push({d:dep,f:()=>{ctx.beginPath();hh.forEach((o,i)=>i?ctx.lineTo(o[0],o[1]):ctx.moveTo(o[0],o[1]));ctx.closePath();ctx.fillStyle=ctx.strokeStyle=c.c;ctx.lineWidth=.7;ctx.lineJoin="round";ctx.fill();ctx.stroke()}})});
+it.box=[x0,y0,x1,y1];it.dep=dsum/cubes.length}
+if(inside&&(it.hull?inPoly(it.hull,mx,my):(mx>=it.box[0]&&mx<=it.box[2]&&my>=it.box[1]&&my<=it.box[3]))&&it.dep<bd){bd=it.dep;best=it}});
+hov=best;hero.style.cursor=hov?"pointer":"";
+prims.sort((a,b)=>b.d-a.d);prims.forEach(o=>o.f())}
+function loop(){if(!still)requestAnimationFrame(loop);const now=performance.now(),dt=still?0:Math.min((now-last)/1000,.033);last=now;if(!vis)return;TT+=dt;frame(dt,TT)}
+size();loop();
+}catch(e){cv.style.display="none"}
+</script>
+</body>
+</html>
