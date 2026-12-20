@@ -2943,6 +2943,11 @@ prims.sort((a,b)=>b.d-a.d);prims.forEach(o=>o.f())}
 function loop(){if(!still)requestAnimationFrame(loop);const now=performance.now(),dt=still?0:Math.min((now-last)/1000,.033);last=now;if(!vis)return;TT+=dt;frame(dt,TT)}
 size();loop();
 }catch(e){cv.style.display="none"}
+
+(function(){var b=document.getElementById("tg");if(!b)return;
+b.onclick=function(){var R=document.documentElement,cur=R.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),next=cur=="dark"?"light":"dark";R.dataset.theme=next;b.setAttribute("aria-pressed",String(next=="dark"));try{localStorage.setItem("th",next)}catch(e){}};
+})();
+
 </script>
 </body>
 </html>
